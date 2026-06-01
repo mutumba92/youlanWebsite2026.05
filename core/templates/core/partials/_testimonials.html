@@ -1,0 +1,884 @@
+{% load static %}
+
+<!-- ============================================================
+     YOULAN TRADING — TESTIMONIALS SECTION (translatable UI)
+     ============================================================ -->
+
+<section id="testimonials" class="yl-testi">
+
+    <div class="container">
+
+        <!-- ── Section header ── -->
+        <div class="yl-testi__header" data-aos="fade-up">
+            <div class="yl-testi__eyebrow">
+                <span class="yl-testi__eyebrow-line"></span>
+                <span data-i18n="testi_eyebrow">Client Stories</span>
+                <span class="yl-testi__eyebrow-line"></span>
+            </div>
+            <h2 class="yl-testi__title">
+                <span data-i18n="testi_title_line1">Trusted by traders</span><br>
+                <em data-i18n="testi_title_line2">across East Africa</em>
+            </h2>
+        </div>
+
+        <!-- ── Main layout: featured left + stack right ── -->
+        <div class="yl-testi__layout" data-aos="fade-up" data-aos-delay="80">
+
+            <!-- LEFT — Featured quote -->
+            <div class="yl-testi__featured">
+                <div class="yl-testi__feat-inner" id="featuredCard">
+
+                    <svg class="yl-testi__bigquote" viewBox="0 0 80 60" fill="none" aria-hidden="true">
+                        <path d="M0 60V36C0 17.6 10.4 6.4 31.2 2L34 8.8C24 11.6 18.4 17.2 17.2 25.6H28V60H0ZM44 60V36C44 17.6 54.4 6.4 75.2 2L78 8.8C68 11.6 62.4 17.2 61.2 25.6H72V60H44Z" fill="currentColor"/>
+                    </svg>
+
+                    <div class="yl-testi__stars" aria-label="5 out of 5 stars">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+
+                    <blockquote class="yl-testi__feat-quote" id="featQuote">
+                        "Youlan Trading made our entire sourcing process from Yiwu seamless. Their logistics team is incredibly fast and transparent. We've doubled our imports since partnering with them."
+                    </blockquote>
+
+                    <div class="yl-testi__feat-author">
+                        <div class="yl-testi__avatar yl-testi__avatar--lg" id="featAvatar"></div>
+                        <div class="yl-testi__feat-meta">
+                            <strong id="featName">Moses Okello</strong>
+                            <span id="featCompany">Kampala General Merchants, Uganda</span>
+                            <span class="yl-testi__feat-flag" id="featFlag">🇺🇬 Uganda</span>
+                        </div>
+                    </div>
+
+                    <div class="yl-testi__service-tag" id="featService">
+                        <i class="fas fa-ship" aria-hidden="true"></i> Shipping &amp; Logistics
+                    </div>
+
+                </div><!-- /feat-inner -->
+
+                <!-- Navigation: prev / progress / next -->
+                <div class="yl-testi__feat-nav">
+                    <button class="yl-testi__nav-btn" id="testiPrev" aria-label="Previous testimonial">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <div class="yl-testi__progress" id="testiProgress">
+                        <span class="yl-testi__prog-cur" id="progCur">1</span>
+                        <span class="yl-testi__prog-sep">/</span>
+                        <span class="yl-testi__prog-tot" id="progTot">5</span>
+                    </div>
+                    <button class="yl-testi__nav-btn" id="testiNext" aria-label="Next testimonial">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+
+                    <!-- Mobile-only: dot indicators (shown instead of counter on small screens) -->
+                    <div class="yl-testi__mob-dots" id="testiMobDots" aria-hidden="true">
+                        <span class="yl-testi__mob-dot is-active"></span>
+                        <span class="yl-testi__mob-dot"></span>
+                        <span class="yl-testi__mob-dot"></span>
+                        <span class="yl-testi__mob-dot"></span>
+                        <span class="yl-testi__mob-dot"></span>
+                    </div>
+                </div>
+
+            </div><!-- /featured -->
+
+            <!-- RIGHT — compact card stack (desktop/tablet) -->
+            <div class="yl-testi__stack" id="testiStack">
+
+                <div class="yl-testi__stack-card" data-index="0" tabindex="0" role="button"
+                     data-avatar="{% static 'core/images/man1_y.png' %}">
+                    <div class="yl-testi__avatar"></div>
+                    <div class="yl-testi__stack-meta">
+                        <strong>Moses Okello</strong>
+                        <span>Kampala General Merchants</span>
+                    </div>
+                    <div class="yl-testi__stack-flag">🇺🇬</div>
+                </div>
+
+                <div class="yl-testi__stack-card" data-index="1" tabindex="0" role="button"
+                     data-avatar="{% static 'core/images/woman1_y.png' %}">
+                    <div class="yl-testi__avatar"></div>
+                    <div class="yl-testi__stack-meta">
+                        <strong>Grace Wanjiku</strong>
+                        <span>Nairobi Retail Solutions</span>
+                    </div>
+                    <div class="yl-testi__stack-flag">🇰🇪</div>
+                </div>
+
+                <div class="yl-testi__stack-card" data-index="2" tabindex="0" role="button"
+                     data-avatar="{% static 'core/images/man2_y.png' %}">
+                    <div class="yl-testi__avatar"></div>
+                    <div class="yl-testi__stack-meta">
+                        <strong>David Mwakyembe</strong>
+                        <span>Dar Logistics Hub</span>
+                    </div>
+                    <div class="yl-testi__stack-flag">🇹🇿</div>
+                </div>
+
+                <div class="yl-testi__stack-card" data-index="3" tabindex="0" role="button"
+                     data-avatar="{% static 'core/images/woman2_y.png' %}">
+                    <div class="yl-testi__avatar"></div>
+                    <div class="yl-testi__stack-meta">
+                        <strong>Clarisse Uwimana</strong>
+                        <span>Kigali Export Solutions</span>
+                    </div>
+                    <div class="yl-testi__stack-flag">🇷🇼</div>
+                </div>
+
+                <div class="yl-testi__stack-card" data-index="4" tabindex="0" role="button"
+                     data-avatar="{% static 'core/images/man3_y.png' %}">
+                    <div class="yl-testi__avatar"></div>
+                    <div class="yl-testi__stack-meta">
+                        <strong>James Ssentongo</strong>
+                        <span>Jinja Agro-Exports</span>
+                    </div>
+                    <div class="yl-testi__stack-flag">🇺🇬</div>
+                </div>
+
+            </div><!-- /stack -->
+
+        </div><!-- /layout -->
+
+        <!-- ── Trust metrics strip ── -->
+        <div class="yl-testi__metrics" data-aos="fade-up" data-aos-delay="120">
+            <div class="yl-testi__metric">
+                <span class="yl-testi__metric-num">500+</span>
+                <span class="yl-testi__metric-label" data-i18n="metric_shipments">Shipments Delivered</span>
+            </div>
+            <div class="yl-testi__metric-div"></div>
+            <div class="yl-testi__metric">
+                <span class="yl-testi__metric-num">4.9<span class="yl-testi__metric-small">/5</span></span>
+                <span class="yl-testi__metric-label" data-i18n="metric_rating">Average Client Rating</span>
+            </div>
+            <div class="yl-testi__metric-div"></div>
+            <div class="yl-testi__metric">
+                <span class="yl-testi__metric-num">12+</span>
+                <span class="yl-testi__metric-label" data-i18n="metric_countries">African Countries Served</span>
+            </div>
+            <div class="yl-testi__metric-div"></div>
+            <div class="yl-testi__metric">
+                <span class="yl-testi__metric-num">24h</span>
+                <span class="yl-testi__metric-label" data-i18n="metric_response">Response Guarantee</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ============================================================
+     TESTIMONIALS CSS
+     ============================================================ -->
+<style>
+
+/* ── Section shell ── */
+.yl-testi {
+    position: relative;
+    padding: 100px 0 80px;
+    background: #0d0f14;
+    overflow: hidden;
+}
+.yl-testi::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,53,0.07) 0%, transparent 70%);
+    top: -200px; right: -100px;
+    pointer-events: none;
+}
+.yl-testi::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,53,0.05) 0%, transparent 70%);
+    bottom: -100px; left: 5%;
+    pointer-events: none;
+}
+
+/* ── Header ── */
+.yl-testi__header { text-align: center; margin-bottom: 4rem; }
+.yl-testi__eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ff6b35;
+    margin-bottom: 1.1rem;
+}
+.yl-testi__eyebrow-line {
+    display: block; width: 32px; height: 1px;
+    background: #ff6b35; opacity: 0.5; flex-shrink: 0;
+}
+.yl-testi__title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin: 0;
+    word-break: break-word;
+    hyphens: auto;
+}
+.yl-testi__title em { font-style: normal; color: #ff6b35; }
+
+/* ── Desktop layout: feature + stack ── */
+.yl-testi__layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* ── Featured panel ── */
+.yl-testi__featured {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+.yl-testi__feat-inner {
+    position: relative;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 24px;
+    padding: 2.5rem 2.5rem 2rem;
+    overflow: hidden;
+    transition: border-color 0.4s ease;
+    min-height: 320px;
+}
+.yl-testi__feat-inner:hover { border-color: rgba(255,107,53,0.3); }
+.yl-testi__feat-inner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, #ff6b35 0%, transparent 100%);
+    border-radius: 24px 0 0 24px;
+}
+.yl-testi__bigquote {
+    position: absolute;
+    top: 1.5rem; right: 2rem;
+    width: 64px; height: auto;
+    color: rgba(255,107,53,0.08);
+    pointer-events: none;
+    transition: color 0.4s;
+}
+.yl-testi__feat-inner:hover .yl-testi__bigquote { color: rgba(255,107,53,0.14); }
+
+.yl-testi__stars {
+    display: flex; gap: 3px;
+    margin-bottom: 1.25rem;
+}
+.yl-testi__stars span { color: #ffc107; font-size: 1rem; line-height: 1; }
+
+.yl-testi__feat-quote {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    line-height: 1.65;
+    color: rgba(255,255,255,0.9);
+    font-style: italic;
+    font-weight: 400;
+    margin: 0 0 1.75rem;
+    border: none;
+    padding: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    word-break: break-word;
+    quotes: none;
+}
+.yl-testi__feat-quote.is-fading { opacity: 0; transform: translateY(8px); }
+
+.yl-testi__feat-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+.yl-testi__avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center top;
+    border: 2px solid rgba(255,107,53,0.5);
+    flex-shrink: 0;
+    transition: opacity 0.25s ease;
+    background-color: rgba(255,107,53,0.1); /* fallback colour */
+}
+.yl-testi__avatar--lg { width: 60px; height: 60px; border-width: 2.5px; }
+.yl-testi__avatar.is-fading { opacity: 0; }
+
+.yl-testi__feat-meta { display: flex; flex-direction: column; gap: 0.15rem; }
+.yl-testi__feat-meta strong {
+    font-size: 1rem; font-weight: 700;
+    color: #ffffff; font-family: 'Outfit', sans-serif;
+    transition: opacity 0.25s ease;
+    word-break: break-word;
+}
+.yl-testi__feat-meta strong.is-fading { opacity: 0; }
+.yl-testi__feat-meta span {
+    font-size: 0.78rem; color: rgba(255,255,255,0.48);
+    transition: opacity 0.25s ease;
+    word-break: break-word;
+}
+.yl-testi__feat-meta span.is-fading { opacity: 0; }
+.yl-testi__feat-flag {
+    font-size: 0.72rem; font-weight: 600;
+    color: #ff8c5a; letter-spacing: 0.04em;
+    transition: opacity 0.25s ease;
+}
+.yl-testi__feat-flag.is-fading { opacity: 0; }
+
+.yl-testi__service-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #ffb899;
+    background: rgba(255,107,53,0.12);
+    border: 1px solid rgba(255,107,53,0.28);
+    padding: 0.28rem 0.8rem;
+    border-radius: 100px;
+    transition: opacity 0.25s ease;
+    word-break: keep-all;
+    white-space: nowrap;
+}
+.yl-testi__service-tag.is-fading { opacity: 0; }
+.yl-testi__service-tag i { font-size: 0.7rem; }
+
+/* ── Nav row ── */
+.yl-testi__feat-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-left: 0.25rem;
+}
+.yl-testi__nav-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.8);
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s;
+    flex-shrink: 0;
+}
+.yl-testi__nav-btn:hover {
+    background: #ff6b35; border-color: #ff6b35;
+    color: #ffffff; transform: scale(1.07);
+}
+.yl-testi__progress {
+    display: flex; align-items: baseline; gap: 0.2rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem; color: rgba(255,255,255,0.35);
+}
+.yl-testi__prog-cur {
+    font-size: 1.4rem; font-weight: 700;
+    color: #ff6b35; line-height: 1;
+    transition: opacity 0.25s;
+}
+.yl-testi__prog-sep { font-size: 1rem; }
+.yl-testi__prog-tot { font-size: 0.9rem; }
+
+/* Mobile dots — hidden on desktop */
+.yl-testi__mob-dots { display: none; }
+
+/* ── Right stack ── */
+.yl-testi__stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.yl-testi__stack-card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    outline: none;
+}
+.yl-testi__stack-card:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.15);
+    transform: translateX(-3px);
+}
+.yl-testi__stack-card.is-active {
+    background: rgba(255,107,53,0.1);
+    border-color: rgba(255,107,53,0.4);
+    transform: translateX(-3px);
+}
+.yl-testi__stack-card:focus-visible { outline: 2px solid #ff6b35; outline-offset: 2px; }
+.yl-testi__stack-meta {
+    flex: 1;
+    display: flex; flex-direction: column; gap: 0.1rem;
+    min-width: 0;
+}
+.yl-testi__stack-meta strong {
+    font-size: 0.85rem; font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    font-family: 'Outfit', sans-serif;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.yl-testi__stack-meta span {
+    font-size: 0.72rem; color: rgba(255,255,255,0.38);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.yl-testi__stack-flag { font-size: 1.25rem; flex-shrink: 0; }
+
+/* ── Metrics strip ── */
+.yl-testi__metrics {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4rem;
+    padding: 2rem 2.5rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    flex-wrap: wrap;
+    row-gap: 1.5rem;
+}
+.yl-testi__metric {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 0.3rem;
+    flex: 1; min-width: 120px; text-align: center;
+}
+.yl-testi__metric-num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.2rem; font-weight: 800;
+    color: #ffffff; line-height: 1; letter-spacing: -0.04em;
+}
+.yl-testi__metric-small {
+    font-size: 1.1rem; font-weight: 600;
+    color: rgba(255,255,255,0.5);
+}
+.yl-testi__metric-label {
+    font-size: 0.72rem; font-weight: 500;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    word-break: break-word; hyphens: auto;
+    text-align: center; max-width: 120px;
+    /* No more white-space: nowrap — causes overflow with long translations */
+    line-height: 1.35;
+}
+.yl-testi__metric-div {
+    width: 1px; height: 40px;
+    background: rgba(255,255,255,0.1);
+    flex-shrink: 0; align-self: center;
+}
+
+/* =============================================================
+   TABLET (768–1100px)
+   Keep the layout but tighter; stack becomes scroll row
+   ============================================================= */
+@media (max-width: 1100px) {
+    .yl-testi__layout { grid-template-columns: 1fr 300px; }
+}
+
+@media (max-width: 991px) {
+    .yl-testi { padding: 80px 0 60px; }
+    .yl-testi__layout {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+    .yl-testi__feat-inner {
+        padding: 2rem 2rem 1.75rem;
+        min-height: auto;
+    }
+    /* Stack → horizontal scroll row on tablet */
+    .yl-testi__stack {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 0.65rem;
+        padding-bottom: 0.5rem;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .yl-testi__stack::-webkit-scrollbar { display: none; }
+    .yl-testi__stack-card {
+        flex: 0 0 auto;
+        width: 180px;
+        flex-direction: column;
+        text-align: center;
+        gap: 0.45rem;
+        padding: 0.8rem 0.75rem;
+        align-items: center;
+    }
+    .yl-testi__stack-card:hover,
+    .yl-testi__stack-card.is-active { transform: translateY(-3px); }
+    .yl-testi__stack-meta { align-items: center; }
+    .yl-testi__stack-meta strong,
+    .yl-testi__stack-meta span { white-space: normal; overflow: visible; text-overflow: clip; text-align: center; }
+    .yl-testi__metrics { gap: 1rem; margin-top: 2.5rem; }
+    .yl-testi__metric-div { height: 30px; }
+}
+
+/* =============================================================
+   MOBILE (below 768px)
+   Unique treatment:
+   - Full-width quote card, swipeable with touch
+   - Nav row simplified: arrows + animated dot indicators
+   - "Who said it" becomes avatar chip row
+   - Metrics: 2×2 grid (handles long translated labels perfectly)
+   ============================================================= */
+@media (max-width: 767px) {
+    .yl-testi { padding: 65px 0 50px; }
+    .yl-testi__header { margin-bottom: 2.5rem; }
+    .yl-testi__title { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+
+    .yl-testi__layout { gap: 0; }
+
+    /* Featured card: clean full-width, tighter padding */
+    .yl-testi__feat-inner {
+        border-radius: 20px;
+        padding: 1.5rem 1.5rem 1.5rem;
+        min-height: auto;
+    }
+    /* Reduce quote font on mobile */
+    .yl-testi__feat-quote {
+        font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+        line-height: 1.6;
+        margin-bottom: 1.25rem;
+    }
+    /* Tighter author row */
+    .yl-testi__feat-author { gap: 0.75rem; margin-bottom: 1rem; }
+    .yl-testi__avatar--lg { width: 48px; height: 48px; }
+    .yl-testi__feat-meta strong { font-size: 0.9rem; }
+    .yl-testi__feat-meta span { font-size: 0.73rem; }
+    .yl-testi__bigquote { width: 44px; top: 1rem; right: 1rem; }
+
+    /* Nav row on mobile: arrows flanking dot indicators */
+    .yl-testi__feat-nav {
+        gap: 0.75rem;
+        padding-left: 0;
+        justify-content: center;
+        margin-top: 1rem;
+    }
+    .yl-testi__nav-btn {
+        width: 44px; height: 44px;
+        border-radius: 12px;
+    }
+    /* Hide numeric counter on mobile — dots take over */
+    .yl-testi__progress { display: none; }
+
+    /* Dot indicators */
+    .yl-testi__mob-dots {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex: 1;
+        justify-content: center;
+    }
+    .yl-testi__mob-dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.18);
+        transition: background 0.25s, width 0.25s, border-radius 0.25s;
+        flex-shrink: 0;
+    }
+    .yl-testi__mob-dot.is-active {
+        background: #ff6b35;
+        width: 18px;
+        border-radius: 3px;
+    }
+
+    /* Stack → compact avatar-chip row
+       Each card is now a small avatar + name pill — very space-efficient */
+    .yl-testi__stack {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 0.5rem;
+        padding: 1.1rem 0 0.25rem;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        /* Slight bleed so active card is not cut off */
+        margin: 0 0;
+    }
+    .yl-testi__stack::-webkit-scrollbar { display: none; }
+    .yl-testi__stack-card {
+        flex: 0 0 auto;
+        flex-direction: row;    /* avatar + name side by side */
+        width: auto;
+        gap: 0.5rem;
+        padding: 0.45rem 0.85rem 0.45rem 0.5rem;
+        border-radius: 100px;  /* pill shape */
+        align-items: center;
+        text-align: left;
+    }
+    .yl-testi__stack-card:hover,
+    .yl-testi__stack-card.is-active { transform: none; }
+    .yl-testi__stack-card.is-active {
+        background: rgba(255,107,53,0.15);
+        border-color: rgba(255,107,53,0.5);
+    }
+    /* Smaller avatar inside pill */
+    .yl-testi__stack-card .yl-testi__avatar {
+        width: 30px; height: 30px;
+        border-width: 1.5px;
+        flex-shrink: 0;
+    }
+    .yl-testi__stack-meta { gap: 0; min-width: 0; }
+    .yl-testi__stack-meta strong {
+        font-size: 0.75rem; white-space: nowrap;
+        overflow: hidden; text-overflow: ellipsis;
+        max-width: 100px;
+    }
+    /* Hide company name in pill mode — too cluttered */
+    .yl-testi__stack-meta span { display: none; }
+    .yl-testi__stack-flag { font-size: 0.9rem; }
+
+    /* Metrics: 2×2 grid — perfect for long translated labels */
+    .yl-testi__metrics {
+        margin-top: 2rem;
+        padding: 1.25rem;
+        border-radius: 16px;
+        /* Switch from flexbox to 2×2 grid */
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        row-gap: 1.25rem;
+    }
+    /* Hide vertical dividers in grid mode */
+    .yl-testi__metric-div { display: none; }
+    .yl-testi__metric {
+        min-width: 0;
+        flex: none;
+        padding: 0.75rem;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 12px;
+    }
+    .yl-testi__metric-num { font-size: 1.75rem; }
+    .yl-testi__metric-label {
+        font-size: 0.62rem;
+        max-width: 100%;
+        letter-spacing: 0.06em;
+        line-height: 1.4;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 400px) {
+    .yl-testi__feat-inner { padding: 1.25rem; border-radius: 18px; }
+    .yl-testi__feat-quote { font-size: 0.9rem; }
+    .yl-testi__metric-num { font-size: 1.5rem; }
+    .yl-testi__metric-label { font-size: 0.58rem; }
+    .yl-testi__nav-btn { width: 40px; height: 40px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .yl-testi__feat-quote,
+    .yl-testi__avatar,
+    .yl-testi__stack-card,
+    .yl-testi__nav-btn,
+    .yl-testi__mob-dot { transition: none !important; }
+}
+</style>
+
+
+<!-- ============================================================
+     TESTIMONIALS JS (unchanged logic + mobile dot sync)
+     ============================================================ -->
+<script>
+(function () {
+
+    /* Load stack card avatars from data-avatar attribute */
+    document.querySelectorAll('.yl-testi__stack-card').forEach(function(card) {
+        var avatarDiv = card.querySelector('.yl-testi__avatar');
+        var avatarUrl = card.getAttribute('data-avatar');
+        if (avatarDiv && avatarUrl) {
+            avatarDiv.style.backgroundImage = "url('" + avatarUrl + "')";
+        }
+    });
+
+    /* Testimonial data */
+    var testimonials = [
+        {
+            quote: "Youlan Trading made our entire sourcing process from Yiwu seamless. Their logistics team is incredibly fast and transparent. We've doubled our imports since partnering with them.",
+            name: "Moses Okello",
+            company: "Kampala General Merchants, Uganda",
+            flag: "🇺🇬 Uganda",
+            service: '<i class="fas fa-ship" aria-hidden="true"></i> Shipping &amp; Logistics',
+            avatar: "{% static 'core/images/man1_y.png' %}"
+        },
+        {
+            quote: "The quality inspection service saved us from a bad batch worth $50,000. Their detailed photo reports gave us full confidence. Absolutely reliable.",
+            name: "Grace Wanjiku",
+            company: "Nairobi Retail Solutions Ltd, Kenya",
+            flag: "🇰🇪 Kenya",
+            service: '<i class="fas fa-clipboard-check" aria-hidden="true"></i> Quality Inspection',
+            avatar: "{% static 'core/images/woman1_y.png' %}"
+        },
+        {
+            quote: "Professional, transparent, and always on time. Their shipping from China to Dar es Salaam is faster than any other forwarder we've used. Will never go back.",
+            name: "David Mwakyembe",
+            company: "Dar Logistics Hub, Tanzania",
+            flag: "🇹🇿 Tanzania",
+            service: '<i class="fas fa-ship" aria-hidden="true"></i> Shipping &amp; Logistics',
+            avatar: "{% static 'core/images/man2_y.png' %}"
+        },
+        {
+            quote: "Their payment service via Airtel Money and bank transfer is a game-changer. No more forex headaches — they handle everything smoothly and transparently.",
+            name: "Clarisse Uwimana",
+            company: "Kigali Export Solutions, Rwanda",
+            flag: "🇷🇼 Rwanda",
+            service: '<i class="fas fa-shield-alt" aria-hidden="true"></i> Supplier Payments',
+            avatar: "{% static 'core/images/woman2_y.png' %}"
+        },
+        {
+            quote: "Youlan's travel support made our factory visit to Yiwu completely stress-free. From airport pickup to Swahili interpretation — everything was handled perfectly.",
+            name: "James Ssentongo",
+            company: "Jinja Agro-Exports, Uganda",
+            flag: "🇺🇬 Uganda",
+            service: '<i class="fas fa-plane-departure" aria-hidden="true"></i> Travel &amp; Business Support',
+            avatar: "{% static 'core/images/man3_y.png' %}"
+        }
+    ];
+
+    var currentIndex = 0;
+    var isAnimating  = false;
+    var autoTimer    = null;
+
+    /* DOM refs */
+    var featQuote   = document.getElementById('featQuote');
+    var featAvatar  = document.getElementById('featAvatar');
+    var featName    = document.getElementById('featName');
+    var featCompany = document.getElementById('featCompany');
+    var featFlag    = document.getElementById('featFlag');
+    var featService = document.getElementById('featService');
+    var progCur     = document.getElementById('progCur');
+    var progTot     = document.getElementById('progTot');
+    var stackCards  = document.querySelectorAll('.yl-testi__stack-card');
+    var prevBtn     = document.getElementById('testiPrev');
+    var nextBtn     = document.getElementById('testiNext');
+    var mobDots     = document.querySelectorAll('.yl-testi__mob-dot');
+
+    if (!featQuote) return;
+    progTot.textContent = testimonials.length;
+
+    /* ── Render featured panel ── */
+    function renderFeatured(idx) {
+        if (isAnimating) return;
+        isAnimating = true;
+
+        var fadeEls = [featQuote, featAvatar, featName, featCompany, featFlag, featService];
+        fadeEls.forEach(function(el) { el.classList.add('is-fading'); });
+        progCur.style.opacity = '0.3';
+
+        setTimeout(function() {
+            var t = testimonials[idx];
+            featQuote.textContent  = '\u201C' + t.quote + '\u201D';
+            featAvatar.style.backgroundImage = "url('" + t.avatar + "')";
+            featName.textContent   = t.name;
+            featCompany.textContent = t.company;
+            featFlag.textContent   = t.flag;
+            featService.innerHTML  = t.service;
+            progCur.textContent    = idx + 1;
+
+            /* Update stack active state */
+            stackCards.forEach(function(c, i) {
+                c.classList.toggle('is-active', i === idx);
+            });
+
+            /* Update mobile dots */
+            mobDots.forEach(function(d, i) {
+                d.classList.toggle('is-active', i === idx);
+            });
+
+            /* Scroll active stack card into view on mobile */
+            var activeCard = stackCards[idx];
+            if (activeCard && window.innerWidth <= 767) {
+                var stack = document.getElementById('testiStack');
+                if (stack) {
+                    /* Centre the active pill in the scroll container */
+                    var cardLeft   = activeCard.offsetLeft;
+                    var cardWidth  = activeCard.offsetWidth;
+                    var stackWidth = stack.offsetWidth;
+                    stack.scrollTo({
+                        left: cardLeft - (stackWidth / 2) + (cardWidth / 2),
+                        behavior: 'smooth'
+                    });
+                }
+            }
+
+            fadeEls.forEach(function(el) { el.classList.remove('is-fading'); });
+            progCur.style.opacity = '1';
+            isAnimating = false;
+        }, 260);
+    }
+
+    /* ── Navigation ── */
+    function goTo(idx) {
+        currentIndex = (idx + testimonials.length) % testimonials.length;
+        renderFeatured(currentIndex);
+        resetAuto();
+    }
+
+    function resetAuto() {
+        clearInterval(autoTimer);
+        autoTimer = setInterval(function() { goTo(currentIndex + 1); }, 7000);
+    }
+
+    /* ── Events ── */
+    prevBtn.addEventListener('click', function() { goTo(currentIndex - 1); });
+    nextBtn.addEventListener('click', function() { goTo(currentIndex + 1); });
+
+    stackCards.forEach(function(card) {
+        card.addEventListener('click', function() {
+            goTo(parseInt(card.dataset.index, 10));
+        });
+        card.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                goTo(parseInt(card.dataset.index, 10));
+            }
+        });
+    });
+
+    /* Pause on hover (desktop) */
+    var featured = document.querySelector('.yl-testi__featured');
+    if (featured) {
+        featured.addEventListener('mouseenter', function() { clearInterval(autoTimer); });
+        featured.addEventListener('mouseleave', function() { resetAuto(); });
+    }
+
+    /* Touch swipe on featured panel */
+    var touchStartX = 0;
+    var featInner = document.getElementById('featuredCard');
+    if (featInner) {
+        featInner.addEventListener('touchstart', function(e) {
+            touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        featInner.addEventListener('touchend', function(e) {
+            var dx = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(dx) > 45) {
+                dx < 0 ? goTo(currentIndex + 1) : goTo(currentIndex - 1);
+            }
+        }, { passive: true });
+    }
+
+    /* Keyboard navigation when section focused */
+    document.addEventListener('keydown', function(e) {
+        var section = document.getElementById('testimonials');
+        if (!section || !section.contains(document.activeElement)) return;
+        if (e.key === 'ArrowLeft')  goTo(currentIndex - 1);
+        if (e.key === 'ArrowRight') goTo(currentIndex + 1);
+    });
+
+    /* ── Init ── */
+    renderFeatured(0);
+    resetAuto();
+
+    if (typeof AOS !== 'undefined') AOS.refresh();
+})();
+</script>

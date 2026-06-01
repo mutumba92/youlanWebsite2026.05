@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="description" content="Yiwu Youlan Trading Co. Ltd — Your trusted China to Africa trade partner. Sourcing, quality inspection, shipping, customs clearance, and supplier payments from Yiwu, China to Uganda, Kenya, Rwanda, Tanzania and all of Africa.">
+    <title>{% block title %}Yiwu Youlan Trading Co. Ltd — China to Africa Trade Partner{% endblock %}</title>
+
+    <!-- Favicon (browser tab logo) -->
+    <link rel="icon" type="image/x-icon" href="{% static 'core/images/favicon.ico' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'core/images/youlan_logo.jpg' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'core/images/youlan_logo.jpg' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'core/images/youlan_logo.jpg' %}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Libs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav class="navbar navbar-expand-lg fixed-top" id="creativeNav">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <span class="brand-icon">✦</span> YOULAN <span class="brand-sub">TRADING</span>
+        </a>
+        <div class="yl-nav-right d-flex align-items-center gap-2 d-lg-none">
+            <!-- Language switcher visible on mobile next to toggle -->
+            <div class="yl-lang-switch yl-lang-switch--compact">
+                <button class="yl-lang-btn" data-lang="en">EN</button>
+                <button class="yl-lang-btn" data-lang="zh">中</button>
+                <button class="yl-lang-btn" data-lang="sw">SW</button>
+            </div>
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars-staggered custom-toggler-icon"></i>
+            </button>
+        </div>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="#home" data-i18n="home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#services" data-i18n="services">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="#testimonials" data-i18n="stories">Stories</a></li>
+                <li class="nav-item"><a class="nav-link" href="#track" data-i18n="track">Track</a></li>
+                <li class="nav-item"><a class="nav-link" href="#gallery" data-i18n="gallery">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="#team" data-i18n="team">Team</a></li>
+                <li class="nav-item"><a class="nav-link" href="#why-us" data-i18n="why_us">Why Us</a></li>
+                <li class="nav-item ms-lg-3">
+                    <a class="nav-link yl-nav-cta" href="#contact" data-i18n="get_quote">
+                        Get a Quote
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </li>
+                <!-- Mobile-only: language switcher full labels inside menu -->
+                <li class="nav-item d-lg-none yl-nav-lang-row">
+                    <div class="yl-lang-switch yl-lang-switch--menu">
+                        <button class="yl-lang-btn" data-lang="en">English</button>
+                        <button class="yl-lang-btn" data-lang="zh">中文</button>
+                        <button class="yl-lang-btn" data-lang="sw">Kiswahili</button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <!-- Desktop language switcher -->
+        <div class="yl-lang-switch yl-lang-switch--desktop d-none d-lg-flex ms-3">
+            <button class="yl-lang-btn" data-lang="en">EN</button>
+            <button class="yl-lang-btn" data-lang="zh">中文</button>
+            <button class="yl-lang-btn" data-lang="sw">Kiswahili</button>
+        </div>
+    </div>
+</nav>
+
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<main id="main-content">
+    {% block content %}{% endblock %}
+</main>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="yl-footer" id="footer">
+    <div class="container">
+        <div class="yl-footer__grid">
+
+            <!-- Brand column -->
+            <div class="yl-footer__brand">
+                <a href="/" class="yl-footer__logo" aria-label="Youlan Trading home">
+                    <span class="yl-footer__logo-mark">✦</span>
+                    <span class="yl-footer__logo-name">YOULAN <span class="yl-footer__logo-sub">TRADING</span></span>
+                </a>
+                <p class="yl-footer__chinese">义乌市优缆贸易有限公司</p>
+                <p class="yl-footer__tagline" data-i18n="footer_tagline">
+                    From China to Africa —<br>We Make It Happen.
+                </p>
+                <div class="yl-footer__awards">
+                    <span class="yl-footer__award-pill">🏅 2025 Outstanding African Business Chair</span>
+                    <span class="yl-footer__award-pill">🛡️ 2025 International Friendship Representative</span>
+                </div>
+            </div>
+
+            <!-- Services column -->
+            <div class="yl-footer__col">
+                <h4 class="yl-footer__col-title" data-i18n="footer_services">Services</h4>
+                <ul class="yl-footer__links">
+                    <li><a href="#services" data-i18n="sourcing">Sourcing &amp; Procurement</a></li>
+                    <li><a href="#services" data-i18n="inspection">Quality Inspection</a></li>
+                    <li><a href="#services" data-i18n="shipping">Shipping &amp; Logistics</a></li>
+                    <li><a href="#services" data-i18n="payments">Supplier Payments</a></li>
+                    <li><a href="#services" data-i18n="warehouse">Warehouse &amp; Consolidation</a></li>
+                    <li><a href="#services" data-i18n="travel">Travel &amp; Business Support</a></li>
+                </ul>
+            </div>
+
+            <!-- We ship to column -->
+            <div class="yl-footer__col">
+                <h4 class="yl-footer__col-title" data-i18n="footer_ship_to">We Ship To</h4>
+                <ul class="yl-footer__links">
+                    <li><a href="#contact" data-i18n="uganda">🇺🇬 Uganda</a></li>
+                    <li><a href="#contact" data-i18n="kenya">🇰🇪 Kenya</a></li>
+                    <li><a href="#contact" data-i18n="rwanda">🇷🇼 Rwanda</a></li>
+                    <li><a href="#contact" data-i18n="tanzania">🇹🇿 Tanzania</a></li>
+                    <li><a href="#contact" data-i18n="all_africa">🌍 All African Countries</a></li>
+                    <li><a href="#contact" data-i18n="worldwide">🌐 Worldwide (FCL)</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact column -->
+            <div class="yl-footer__col">
+                <h4 class="yl-footer__col-title" data-i18n="footer_contact">Contact Us</h4>
+                <ul class="yl-footer__contact">
+                    <li>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>7/F No. 647 North Worker Road,<br>Yiwu, Zhejiang, China 322000</span>
+                    </li>
+                    <li>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.08 6.08l1.01-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <a href="tel:+8615356992750">+86 153 5699 2750</a>
+                    </li>
+                    <li>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <a href="mailto:info@youlantrading.com">info@youlantrading.com</a>
+                    </li>
+                    <li>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>Mon–Sat · 09:00–18:00 CST</span>
+                    </li>
+                </ul>
+                <div class="yl-footer__social">
+                    <a href="https://wa.me/8619941272750" target="_blank" rel="noopener" class="yl-footer__social-btn yl-footer__social-btn--wa" aria-label="WhatsApp">
+                        <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.737 5.469 2.027 7.774L0 32l8.489-2.001A15.929 15.929 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.773-1.849l-.485-.288-5.038 1.188 1.211-4.898-.317-.504A13.238 13.238 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.293-9.961c-.4-.2-2.366-1.167-2.733-1.3-.366-.133-.633-.2-.9.2-.266.4-1.033 1.3-1.266 1.567-.234.266-.467.3-.867.1-.4-.2-1.687-.622-3.213-1.981-1.187-1.059-1.988-2.367-2.221-2.767-.234-.4-.025-.616.175-.815.181-.18.4-.467.6-.7.2-.233.267-.4.4-.666.133-.267.067-.5-.033-.7-.1-.2-.9-2.167-1.233-2.967-.325-.78-.655-.674-.9-.686l-.767-.013c-.267 0-.7.1-1.067.5-.366.4-1.4 1.367-1.4 3.333s1.433 3.867 1.633 4.133c.2.267 2.82 4.307 6.833 6.034 4.013 1.726 4.013 1.15 4.733 1.077.72-.073 2.366-.967 2.7-1.9.333-.933.333-1.733.233-1.9-.1-.166-.366-.266-.766-.466z"/></svg>
+                    </a>
+                    <a href="https://instagram.com/omuntuw" target="_blank" rel="noopener" class="yl-footer__social-btn yl-footer__social-btn--ig" aria-label="Instagram">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                    </a>
+                    <a href="https://youlantrade.com" target="_blank" rel="noopener" class="yl-footer__social-btn yl-footer__social-btn--web" aria-label="Website">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="yl-footer__bottom">
+        <div class="container">
+            <div class="yl-footer__bottom-inner">
+                <span class="yl-footer__copy">&copy; 2025 Yiwu Youlan Trading Co. Ltd &nbsp;·&nbsp; 义乌市优缆贸易有限公司</span>
+                <span class="yl-footer__bottom-right">China &nbsp;↔&nbsp; Africa &nbsp;·&nbsp; Yiwu, Zhejiang</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ============================================================
+     AI CHAT WIDGET
+     ============================================================ -->
+<div class="yl-chat" id="ylChat" role="complementary" aria-label="Youlan Trading chat assistant">
+    <button class="yl-chat__toggle" id="ylChatToggle" aria-label="Open chat assistant" aria-expanded="false">
+        <span class="yl-chat__toggle-icon yl-chat__toggle-icon--open" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </span>
+        <span class="yl-chat__toggle-icon yl-chat__toggle-icon--close" aria-hidden="true" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </span>
+        <span class="yl-chat__unread" id="ylChatUnread" aria-hidden="true"></span>
+    </button>
+
+    <div class="yl-chat__window" id="ylChatWindow" hidden aria-live="polite">
+        <div class="yl-chat__header">
+            <div class="yl-chat__header-avatar" aria-hidden="true">✦</div>
+            <div class="yl-chat__header-meta">
+                <strong>Youlan Assistant</strong>
+                <span class="yl-chat__status"><span class="yl-chat__status-dot"></span>Online · Powered by AI</span>
+            </div>
+            <button class="yl-chat__header-close" id="ylChatClose" aria-label="Close chat">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="yl-chat__body" id="ylChatBody" role="log" aria-label="Chat messages"></div>
+        <div class="yl-chat__chips" id="ylChatChips" aria-label="Quick questions">
+            <button class="yl-chat__chip" data-msg="How do I start importing from China?">How to start?</button>
+            <button class="yl-chat__chip" data-msg="What are your shipping costs to Uganda?">Shipping costs</button>
+            <button class="yl-chat__chip" data-msg="How does quality inspection work?">Inspection</button>
+            <button class="yl-chat__chip" data-msg="What payment methods do you accept?">Payments</button>
+            <button class="yl-chat__chip" data-msg="How long does shipping take from China to Kenya?">Transit time</button>
+        </div>
+        <div class="yl-chat__footer">
+            <textarea class="yl-chat__input" id="ylChatInput" placeholder="Ask about sourcing, shipping, payments…" rows="1" aria-label="Type your message" autocomplete="off" spellcheck="false"></textarea>
+            <button class="yl-chat__send" id="ylChatSend" aria-label="Send message" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+        </div>
+        <div class="yl-chat__escalate">
+            <span>Need a human?</span>
+            <a href="https://wa.me/8619941272750" target="_blank" rel="noopener" class="yl-chat__escalate-link">
+                <svg width="12" height="12" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.737 5.469 2.027 7.774L0 32l8.489-2.001A15.929 15.929 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.773-1.849l-.485-.288-5.038 1.188 1.211-4.898-.317-.504A13.238 13.238 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.293-9.961c-.4-.2-2.366-1.167-2.733-1.3-.366-.133-.633-.2-.9.2-.266.4-1.033 1.3-1.266 1.567-.234.266-.467.3-.867.1-.4-.2-1.687-.622-3.213-1.981-1.187-1.059-1.988-2.367-2.221-2.767-.234-.4-.025-.616.175-.815.181-.18.4-.467.6-.7.2-.233.267-.4.4-.666.133-.267.067-.5-.033-.7-.1-.2-.9-2.167-1.233-2.967-.325-.78-.655-.674-.9-.686l-.767-.013c-.267 0-.7.1-1.067.5-.366.4-1.4 1.367-1.4 3.333s1.433 3.867 1.633 4.133c.2.267 2.82 4.307 6.833 6.034 4.013 1.726 4.013 1.15 4.733 1.077.72-.073 2.366-.967 2.7-1.9.333-.933.333-1.733.233-1.9-.1-.166-.366-.266-.766-.466z"/></svg>
+                WhatsApp us
+            </a>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================================
+     CSS — NAVBAR, FOOTER, CHAT + RESPONSIVE
+     ============================================================ -->
+<style>
+
+/* ===========================================
+   NAVBAR
+   =========================================== */
+
+/* Nav CTA pill */
+.yl-nav-cta {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.4rem;
+    background: #ff6b35 !important;
+    color: #fff !important;
+    padding: 0.45rem 1.1rem !important;
+    border-radius: 100px !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s !important;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+.yl-nav-cta:hover {
+    background: #ff7d4d !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 16px rgba(255,107,53,0.35) !important;
+    color: #fff !important;
+}
+.yl-nav-cta::after { display: none !important; }
+
+/* Mobile right cluster (lang + toggle) */
+.yl-nav-right { gap: 8px !important; }
+
+/* ===========================================
+   LANGUAGE SWITCHER — 3 variants
+   =========================================== */
+
+/* Base shared styles */
+.yl-lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: rgba(255,255,255,0.07);
+    border-radius: 100px;
+    padding: 0.18rem;
+}
+.yl-lang-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-weight: 600;
+    padding: 0.28rem 0.7rem;
+    border-radius: 60px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+    line-height: 1;
+}
+.yl-lang-btn.active { background: #ff6b35; color: #fff; }
+.yl-lang-btn:hover:not(.active) { background: rgba(255,255,255,0.15); color: #fff; }
+
+/* Compact (next to mobile toggle) — small labels only */
+.yl-lang-switch--compact { gap: 0.15rem; padding: 0.15rem; }
+.yl-lang-switch--compact .yl-lang-btn { font-size: 0.62rem; padding: 0.22rem 0.5rem; }
+
+/* Full labels inside the mobile menu */
+.yl-lang-switch--menu { width: 100%; justify-content: center; margin: 0.5rem 0 0.25rem; }
+.yl-lang-switch--menu .yl-lang-btn { font-size: 0.78rem; padding: 0.35rem 0.9rem; flex: 1; text-align: center; }
+
+/* Desktop (next to navbar) */
+.yl-lang-switch--desktop .yl-lang-btn { font-size: 0.75rem; padding: 0.3rem 0.75rem; }
+
+/* Language separator row in mobile menu */
+.yl-nav-lang-row { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.5rem; margin-top: 0.25rem; }
+
+/* Nav links */
+.nav-link {
+    color: white !important;
+    font-weight: 500;
+    margin: 0 0.6rem;
+    position: relative;
+    transition: color 0.3s ease, transform 0.2s ease;
+    display: inline-block;
+    white-space: nowrap;
+}
+.nav-link:hover { color: #ff6b35 !important; transform: translateY(-2px); }
+.nav-link.active { color: #ff6b35 !important; }
+.nav-link.active::after, .nav-link:hover::after {
+    content: '';
+    position: absolute;
+    bottom: -5px; left: 0;
+    width: 100%; height: 2px;
+    background: #ff6b35;
+    animation: slideIn 0.3s ease forwards;
+}
+@keyframes slideIn { from { width: 0; opacity: 0; } to { width: 100%; opacity: 1; } }
+
+/* Tablet nav — tighter spacing */
+@media (max-width: 1200px) and (min-width: 992px) {
+    .nav-link { margin: 0 0.35rem; font-size: 0.83rem; }
+    .yl-lang-switch--desktop .yl-lang-btn { font-size: 0.7rem; padding: 0.25rem 0.55rem; }
+}
+
+/* Mobile menu open state */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background: rgba(0,0,0,0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 0 0 20px 20px;
+        padding: 0.5rem 1rem 1rem;
+        margin-top: 0.5rem;
+        border: 1px solid rgba(255,255,255,0.07);
+        border-top: none;
+    }
+    .navbar-collapse.show { animation: fadeInMenu 0.25s ease; }
+    @keyframes fadeInMenu { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .navbar-nav { gap: 0; }
+    .nav-link {
+        white-space: normal;
+        padding: 0.65rem 0.5rem;
+        margin: 0;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        border-radius: 0;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+    .nav-link:last-of-type { border-bottom: none; }
+    .nav-link:hover { transform: none; color: #ff6b35 !important; }
+    .nav-link.active::after, .nav-link:hover::after { display: none; }
+
+    /* CTA button in mobile menu — full width, centered */
+    .nav-item.ms-lg-3 { display: flex; justify-content: center; padding: 0.5rem 0 0; }
+    .yl-nav-cta {
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 0.65rem 1.5rem !important;
+        font-size: 0.9rem !important;
+        border-radius: 12px !important;
+    }
+}
+
+/* ===========================================
+   FOOTER
+   =========================================== */
+.yl-footer {
+    background: #07090e;
+    color: rgba(255,255,255,0.55);
+    font-family: 'Outfit', sans-serif;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Desktop grid: 4 columns */
+.yl-footer__grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+    gap: 2.5rem;
+    padding: 4rem 0 3rem;
+}
+
+/* Brand */
+.yl-footer__logo { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; margin-bottom: 0.6rem; }
+.yl-footer__logo-mark { color: #ff6b35; font-size: 1.2rem; }
+.yl-footer__logo-name { font-size: 1.2rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+.yl-footer__logo-sub { font-weight: 400; font-size: 0.85rem; }
+.yl-footer__chinese { font-size: 0.85rem; color: rgba(255,255,255,0.3); margin: 0.2rem 0 0.8rem; letter-spacing: 0.04em; }
+.yl-footer__tagline { font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 1.1rem; }
+.yl-footer__awards { display: flex; flex-direction: column; gap: 0.4rem; }
+.yl-footer__award-pill {
+    display: inline-block;
+    font-size: 0.65rem; font-weight: 600;
+    color: #ffb899;
+    background: rgba(255,107,53,0.1);
+    border: 1px solid rgba(255,107,53,0.2);
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    letter-spacing: 0.03em;
+    word-break: keep-all;
+}
+
+/* Columns */
+.yl-footer__col-title {
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 1.1rem;
+}
+.yl-footer__links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+.yl-footer__links a { font-size: 0.82rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+.yl-footer__links a:hover { color: #ff6b35; }
+
+/* Contact list */
+.yl-footer__contact { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.1rem; }
+.yl-footer__contact li { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+.yl-footer__contact li svg { color: #ff6b35; flex-shrink: 0; margin-top: 2px; }
+.yl-footer__contact a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+.yl-footer__contact a:hover { color: #ff6b35; }
+
+/* Social icons */
+.yl-footer__social { display: flex; gap: 0.5rem; }
+.yl-footer__social-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.yl-footer__social-btn:hover { transform: translateY(-2px); }
+.yl-footer__social-btn--wa:hover { background: #25d366; border-color: #25d366; color: #fff; }
+.yl-footer__social-btn--ig:hover { background: #d62976; border-color: #d62976; color: #fff; }
+.yl-footer__social-btn--web:hover { background: #ff6b35; border-color: #ff6b35; color: #fff; }
+
+/* Bottom bar */
+.yl-footer__bottom { border-top: 1px solid rgba(255,255,255,0.05); padding: 1.25rem 0; }
+.yl-footer__bottom-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.yl-footer__copy, .yl-footer__bottom-right { font-size: 0.72rem; color: rgba(255,255,255,0.22); }
+
+/* --- Tablet footer: 2×2 grid --- */
+@media (max-width: 1100px) and (min-width: 768px) {
+    .yl-footer__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        padding: 3rem 0 2.5rem;
+    }
+    /* Brand spans full width on tablet */
+    .yl-footer__brand { grid-column: span 2; }
+    /* Awards side by side */
+    .yl-footer__awards { flex-direction: row; flex-wrap: wrap; gap: 0.5rem; }
+}
+
+/* --- Small tablet: 2 columns, brand not spanning --- */
+@media (max-width: 767px) and (min-width: 576px) {
+    .yl-footer__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        padding: 2.5rem 0 2rem;
+    }
+    .yl-footer__brand { grid-column: span 2; }
+    .yl-footer__awards { flex-direction: row; flex-wrap: wrap; gap: 0.4rem; }
+    .yl-footer__award-pill { font-size: 0.6rem; padding: 0.2rem 0.6rem; }
+    .yl-footer__tagline { font-size: 0.85rem; }
+    .yl-footer__col-title { font-size: 0.62rem; }
+    .yl-footer__links a, .yl-footer__contact li { font-size: 0.78rem; }
+}
+
+/* --- Mobile footer: single column --- */
+@media (max-width: 575px) {
+    .yl-footer__grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2.5rem 0 1.5rem;
+    }
+    .yl-footer__brand { grid-column: span 1; }
+    .yl-footer__awards { flex-direction: column; gap: 0.35rem; }
+    .yl-footer__award-pill { font-size: 0.6rem; padding: 0.22rem 0.65rem; }
+    .yl-footer__tagline { font-size: 0.85rem; }
+    .yl-footer__logo-name { font-size: 1.1rem; }
+    .yl-footer__links a { font-size: 0.8rem; }
+    .yl-footer__contact li { font-size: 0.78rem; }
+    /* 2-column link lists on phone to save space */
+    .yl-footer__links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 1rem; }
+    /* Bottom bar stacks */
+    .yl-footer__bottom-inner { flex-direction: column; align-items: center; text-align: center; gap: 0.4rem; }
+    .yl-footer__copy, .yl-footer__bottom-right { font-size: 0.65rem; }
+    /* Social icons larger on mobile for tap targets */
+    .yl-footer__social-btn { width: 42px; height: 42px; border-radius: 12px; }
+    .yl-footer__social { gap: 0.6rem; margin-top: 0.25rem; }
+}
+
+/* ===========================================
+   CHAT WIDGET
+   =========================================== */
+.yl-chat { position: fixed; bottom: 24px; right: 24px; z-index: 9999; font-family: 'Outfit', sans-serif; }
+
+.yl-chat__toggle {
+    position: relative; width: 56px; height: 56px; border-radius: 50%;
+    background: #ff6b35; border: none; color: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(255,107,53,0.5);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    animation: ylChatPulse 3s ease-in-out infinite;
+}
+.yl-chat__toggle:hover { background: #ff7d4d; transform: scale(1.08); box-shadow: 0 8px 28px rgba(255,107,53,0.55); animation: none; }
+@keyframes ylChatPulse {
+    0%,100% { box-shadow: 0 4px 20px rgba(255,107,53,0.45), 0 0 0 0 rgba(255,107,53,0.25); }
+    50%      { box-shadow: 0 4px 20px rgba(255,107,53,0.45), 0 0 0 12px rgba(255,107,53,0); }
+}
+.yl-chat__toggle-icon { display: flex; align-items: center; justify-content: center; }
+.yl-chat__unread {
+    position: absolute; top: 3px; right: 3px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #22c55e; border: 2px solid #07090e;
+    animation: ylChatBlink 2s ease-in-out infinite;
+}
+@keyframes ylChatBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+.yl-chat__unread.is-hidden { display: none; }
+
+/* Chat window — desktop default */
+.yl-chat__window {
+    position: absolute; bottom: 68px; right: 0;
+    width: 360px; max-height: 560px;
+    background: #13161e; border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    display: flex; flex-direction: column; overflow: hidden;
+    animation: ylChatIn 0.3s cubic-bezier(.22,.68,0,1.1);
+}
+@keyframes ylChatIn { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.yl-chat__header {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 1rem 1.1rem;
+    background: #0d0f14;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    flex-shrink: 0;
+}
+.yl-chat__header-avatar {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(255,107,53,0.2); border: 1px solid rgba(255,107,53,0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: #ff6b35; flex-shrink: 0;
+}
+.yl-chat__header-meta { flex: 1; display: flex; flex-direction: column; gap: 0.1rem; }
+.yl-chat__header-meta strong { font-size: 0.88rem; font-weight: 700; color: #fff; line-height: 1; }
+.yl-chat__status { display: flex; align-items: center; gap: 0.35rem; font-size: 0.68rem; color: rgba(255,255,255,0.4); }
+.yl-chat__status-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; animation: ylChatBlink 2s ease-in-out infinite; }
+.yl-chat__header-close {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.5); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, color 0.2s; flex-shrink: 0;
+}
+.yl-chat__header-close:hover { background: rgba(239,68,68,0.2); color: #f87171; }
+
+.yl-chat__body {
+    flex: 1; overflow-y: auto; padding: 1rem;
+    display: flex; flex-direction: column; gap: 0.65rem;
+    scroll-behavior: smooth;
+    scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparent;
+}
+.yl-chat__body::-webkit-scrollbar { width: 4px; }
+.yl-chat__body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+.yl-chat__msg { display: flex; gap: 0.5rem; align-items: flex-end; max-width: 88%; animation: ylMsgIn 0.25s ease forwards; }
+@keyframes ylMsgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.yl-chat__msg--bot { align-self: flex-start; }
+.yl-chat__msg--user { align-self: flex-end; flex-direction: row-reverse; }
+.yl-chat__msg-avatar {
+    width: 26px; height: 26px; border-radius: 8px;
+    background: rgba(255,107,53,0.15); border: 1px solid rgba(255,107,53,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem; color: #ff6b35; flex-shrink: 0; margin-bottom: 2px;
+}
+.yl-chat__bubble { padding: 0.65rem 0.9rem; border-radius: 14px; font-size: 0.83rem; line-height: 1.55; word-break: break-word; }
+.yl-chat__msg--bot .yl-chat__bubble { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.88); border-bottom-left-radius: 4px; }
+.yl-chat__msg--user .yl-chat__bubble { background: #ff6b35; color: #fff; border-bottom-right-radius: 4px; }
+.yl-chat__typing .yl-chat__bubble { display: flex; gap: 4px; align-items: center; padding: 0.7rem 1rem; }
+.yl-chat__dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); animation: ylDotBounce 1.2s ease-in-out infinite; }
+.yl-chat__dot:nth-child(2) { animation-delay: 0.2s; }
+.yl-chat__dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes ylDotBounce { 0%,80%,100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-5px); opacity: 1; } }
+
+.yl-chat__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.6rem 1rem; border-top: 1px solid rgba(255,255,255,0.05); flex-shrink: 0; }
+.yl-chat__chip { font-size: 0.7rem; font-weight: 600; color: rgba(255,255,255,0.65); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 0.28rem 0.7rem; border-radius: 100px; cursor: pointer; font-family: 'Outfit', sans-serif; transition: background 0.2s, color 0.2s, border-color 0.2s; white-space: nowrap; }
+.yl-chat__chip:hover { background: rgba(255,107,53,0.15); border-color: rgba(255,107,53,0.35); color: #ffb899; }
+
+.yl-chat__footer { display: flex; align-items: flex-end; gap: 0.5rem; padding: 0.75rem 0.85rem; border-top: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; background: rgba(0,0,0,0.2); }
+.yl-chat__input { flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 0.6rem 0.85rem; color: #fff; font-family: 'Outfit', sans-serif; font-size: 0.83rem; resize: none; outline: none; max-height: 100px; overflow-y: auto; line-height: 1.4; transition: border-color 0.2s, box-shadow 0.2s; }
+.yl-chat__input::placeholder { color: rgba(255,255,255,0.2); }
+.yl-chat__input:focus { border-color: rgba(255,107,53,0.5); box-shadow: 0 0 0 2px rgba(255,107,53,0.1); }
+.yl-chat__send { width: 36px; height: 36px; border-radius: 10px; background: #ff6b35; border: none; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.2s, transform 0.15s; }
+.yl-chat__send:hover:not(:disabled) { background: #ff7d4d; transform: scale(1.06); }
+.yl-chat__send:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.yl-chat__escalate { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.5rem; font-size: 0.68rem; color: rgba(255,255,255,0.25); background: rgba(0,0,0,0.15); flex-shrink: 0; }
+.yl-chat__escalate-link { display: inline-flex; align-items: center; gap: 0.3rem; color: #25d366; text-decoration: none; font-weight: 600; transition: opacity 0.2s; }
+.yl-chat__escalate-link:hover { opacity: 0.8; }
+
+/* --- Tablet chat --- */
+@media (max-width: 768px) {
+    .yl-chat { bottom: 20px; right: 16px; }
+    .yl-chat__window { width: 320px; max-height: 500px; bottom: 66px; }
+    .yl-chat__toggle { width: 52px; height: 52px; }
+}
+
+/* --- Mobile chat: full-width sheet from bottom --- */
+@media (max-width: 480px) {
+    .yl-chat { bottom: 0; right: 0; left: 0; }
+    .yl-chat__toggle {
+        position: fixed;
+        bottom: 20px; right: 20px;
+        width: 52px; height: 52px;
+    }
+    .yl-chat__window {
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        width: 100%;
+        max-height: 80vh;
+        border-radius: 20px 20px 0 0;
+        border-bottom: none;
+    }
+    /* Pull handle at top of sheet */
+    .yl-chat__header::before {
+        content: '';
+        position: absolute;
+        top: 8px; left: 50%;
+        transform: translateX(-50%);
+        width: 36px; height: 4px;
+        background: rgba(255,255,255,0.15);
+        border-radius: 2px;
+    }
+    .yl-chat__header { position: relative; padding-top: 1.4rem; }
+    .yl-chat__chips { gap: 0.35rem; }
+    .yl-chat__chip { font-size: 0.68rem; padding: 0.3rem 0.65rem; }
+    /* Larger tap targets on mobile */
+    .yl-chat__send { width: 40px; height: 40px; }
+    .yl-chat__header-close { width: 32px; height: 32px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .yl-chat__toggle, .yl-chat__window, .yl-chat__msg, .yl-chat__dot,
+    .yl-chat__unread, .yl-chat__status-dot { animation: none !important; }
+}
+</style>
+
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+/* ── AOS ── */
+AOS.init({ duration: 700, once: true, offset: 60 });
+
+/* ── Navbar scroll effect ── */
+(function () {
+    var nav = document.getElementById('creativeNav');
+    if (!nav) return;
+    window.addEventListener('scroll', function () {
+        nav.classList.toggle('navbar-scrolled', window.scrollY > 50);
+    }, { passive: true });
+})();
+
+/* ── Navbar active-link scroll spy ── */
+(function () {
+    var sections = document.querySelectorAll('section[id]');
+    var links    = document.querySelectorAll('#creativeNav .nav-link[href^="#"]');
+    if (!sections.length || !links.length) return;
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            links.forEach(function (l) { l.classList.remove('active'); });
+            var active = document.querySelector('#creativeNav .nav-link[href="#' + entry.target.id + '"]');
+            if (active) active.classList.add('active');
+        });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(function (s) { observer.observe(s); });
+})();
+
+/* ── Auto-close mobile menu on link click ── */
+(function () {
+    var collapse = document.getElementById('navbarNav');
+    if (!collapse) return;
+    collapse.querySelectorAll('.nav-link').forEach(function (l) {
+        l.addEventListener('click', function () {
+            if (window.innerWidth < 992 && collapse.classList.contains('show')) {
+                var bsC = bootstrap.Collapse.getInstance(collapse);
+                if (bsC) bsC.hide();
+            }
+        });
+    });
+})();
+
+
+/* ============================================================
+   LANGUAGE SWITCHER
+   ============================================================ */
+(function () {
+    var translations = {
+        en: {
+            home:"Home",services:"Services",stories:"Stories",track:"Track",why_us:"Why Us",gallery:"Gallery",team:"Team",get_quote:"Get a Quote",
+            footer_tagline:"From China to Africa —<br>We Make It Happen.",footer_services:"Services",
+            sourcing:"Sourcing & Procurement",inspection:"Quality Inspection",shipping:"Shipping & Logistics",
+            payments:"Supplier Payments",warehouse:"Warehouse & Consolidation",travel:"Travel & Business Support",
+            footer_ship_to:"We Ship To",uganda:"🇺🇬 Uganda",kenya:"🇰🇪 Kenya",rwanda:"🇷🇼 Rwanda",tanzania:"🇹🇿 Tanzania",
+            all_africa:"🌍 All African Countries",worldwide:"🌐 Worldwide (FCL)",footer_contact:"Contact Us",
+            hero_badge:"2025 Outstanding African Business Chair · Yiwu China-Africa Chamber",
+            hero_headline_line1:"Your Trusted",hero_headline_line2:"China ↔ Africa",hero_headline_line3:"Trade Partner",
+            hero_sub1:"Sourcing",hero_sub2:"Quality Inspection",hero_sub3:"Logistics",hero_sub4:"Customs Clearance",
+            hero_sub5:"From Yiwu, China to Uganda, Kenya, Rwanda, Tanzania & all of Africa.",
+            stat_years:"Years Experience",stat_countries:"African Countries",stat_reply:"Reply Guarantee",
+            btn_start:"Start Sourcing",btn_quote:"Get a Quote",btn_whatsapp:"WhatsApp Us",
+            ticker_label:"Trusted By & Working With",
+            services_eyebrow:"Our Services",services_title_line1:"Everything you need",services_title_line2:"from China to Africa",
+            services_sub:"We are not just a freight forwarder — we are your complete buying partner in China. One team handles sourcing, payments, inspection, shipping, and delivery.",
+            service1_name:"Sourcing & Procurement",service1_desc:"Direct factory access in Yiwu — the world's largest wholesale market. We negotiate prices, manage MOQs, and track every order on your behalf.",
+            service1_chip1:"Factory Audits",service1_chip2:"MOQ Negotiation",service1_chip3:"Order Management",service1_chip4:"Price Comparison",
+            service2_name:"Quality Inspection",service2_desc:"Before anything leaves China, our team verifies quantity, quality, and specifications. You receive photos and videos — and you approve before we ship.",
+            service2_chip1:"On-site Checks",service2_chip2:"Photo Reports",service2_chip3:"Video Walkthroughs",service2_chip4:"Compliance Docs",
+            service3_name:"Shipping & Logistics",service3_desc:"Sea (LCL & FCL) and air freight to Uganda, Kenya, Rwanda, Tanzania, and all African countries. We handle export clearance in China and import clearance at your port.",
+            service3_chip1:"LCL / FCL",service3_chip2:"Air Freight",service3_chip3:"Door-to-Door",service3_chip4:"Real-time Tracking",
+            route_uganda:"🇺🇬 Uganda",route_kenya:"🇰🇪 Kenya",route_rwanda:"🇷🇼 Rwanda",route_tanzania:"🇹🇿 Tanzania",route_all_africa:"🌍 All Africa",
+            service4_name:"Supplier Payments",service4_desc:"Secure cross-border transfers with full transparency. We accept African mobile money and pay Chinese suppliers directly — competitive forex, no hidden fees.",
+            service5_name:"Warehouse & Consolidation",service5_desc:"Send orders from multiple suppliers to our Yiwu warehouse. We consolidate everything into one container, slashing your per-unit shipping cost significantly.",
+            service5_chip1:"Multi-supplier Merge",service5_chip2:"Secure Storage",service5_chip3:"Container Loading",service5_chip4:"Cost Savings",
+            service6_name:"Travel & Business Support",service6_desc:"Visiting China to buy? We handle everything — airport pickup, hotels, factory tours, Chinese–English–Swahili interpretation, and medical tourism arrangements.",
+            service6_chip1:"Airport Pickup",service6_chip2:"Factory Visits",service6_chip3:"Swahili Interpreter",service6_chip4:"Medical Tourism",
+            services_cta_title:"Need something not listed?",services_cta_text:"Tell us what you want from China — we will find it, price it, and ship it.",services_cta_button:"Talk to Us",
+            testi_eyebrow:"Client Stories",testi_title_line1:"Trusted by traders",testi_title_line2:"across East Africa",
+            metric_shipments:"Shipments Delivered",metric_rating:"Average Client Rating",metric_countries:"African Countries Served",metric_response:"Response Guarantee",
+            track_eyebrow:"Shipment Tracking",track_title_line1:"Follow your cargo",track_title_line2:"every step of the way",
+            track_sub:"Enter your Youlan tracking number to see your shipment's live position from Yiwu, China to your door in Africa.",
+            track_form_label:"Tracking number",track_input_placeholder:"e.g. YL-123456789 or YK-987654",track_submit:"Track",track_hint_label:"Try:",
+            track_badge:"Parcel Located",track_stat_stage:"Current stage",track_stat_dest:"Destination",track_stat_eta:"ETA",
+            track_idle_text:"Your shipment details will appear here after you enter a tracking number above.",
+            track_idle_all_africa:"🌍 All Africa",map_legend_origin:"Yiwu (Origin)",map_legend_dest:"Destination",map_legend_cargo:"Your cargo",
+            track_map_idle:"Enter a tracking number to see the live route on the map",track_cta_title:"No tracking number yet?",
+            track_cta_text:"Start a new order and we'll send you one within 24 hours.",track_cta_button:"WhatsApp Us",
+            gallery_eyebrow:"Behind the Scenes",gallery_title_line1:"Real people. Real shipments.",gallery_title_line2:"Real results.",
+            gallery_sub:"Factory floors in Yiwu, container loading in Ningbo, client visits in Kampala — this is what China-to-Africa trade looks like on the ground.",
+            gallery_tag_0:"Sourcing",gallery_caption_0:"Yiwu International Trade City — where every product journey begins",
+            gallery_tag_1:"Inspection",gallery_caption_1:"On-site quality check before every container is loaded",
+            gallery_tag_2:"Logistics",gallery_caption_2:"Container loading at Ningbo Port — bound for East Africa",
+            gallery_tag_3:"Warehouse",gallery_caption_3:"Our Yiwu consolidation warehouse — multiple supplier orders, one container",
+            gallery_tag_4:"Payments",gallery_caption_4:"Secure payment processing — from Airtel Money to bank transfer",
+            gallery_tag_5:"Travel Support",gallery_caption_5:"Guided factory visits for African clients arriving in Yiwu",
+            gallery_social_label:"Follow our journey",gallery_insta_label:"Instagram",gallery_insta_handle:"@omuntuw",
+            gallery_wa_label:"WhatsApp",gallery_wa_number:"+86 199 4127 2750",gallery_wc_label:"WeChat",gallery_wc_sub:"Scan QR to connect",
+            gallery_qr_title:"Scan with WeChat",gallery_qr_id:"WeChat ID: omuntuwawansi88",gallery_qr_note:"Respond within 2 hours during business hours",
+            team_eyebrow:"Our Team",team_title_line1:"The people who make",team_title_line2:"China–Africa trade work",
+            team_sub:"A multilingual team with deep roots in both Yiwu and East Africa — fluent in Chinese, English, and Swahili.",
+            team_founder_badge:"Founder & CEO",team_founder_name:"Samson Ssenkindu",
+            team_founder_bio:"Over 15 years bridging Chinese manufacturers and African importers. Former Yiwu Chamber of Commerce board member with deep government and business networks across both regions. The driving force behind Youlan Trading's dual-continent presence.",
+            team_award1_title:"2025 Outstanding African Business Chair",team_award1_org:"Yiwu China-Africa Chamber of Commerce",
+            team_award2_title:"2025 Representative of International Friendship",team_award2_org:"Yiwu People's Association for Foreign Friendship",
+            team_wa_btn:"WhatsApp",team_wc_btn:"WeChat",team_wc_label:"WeChat ID: ",team_wc_hint:"— Search in WeChat app to add",
+            team_member1_name:"Li Wei",team_member1_role:"Head of Sourcing",team_member1_bio:"10+ years in Yiwu market. Expert in factory negotiation, supplier vetting, and pre-shipment quality control.",
+            team_member2_name:"James Mwangi",team_member2_role:"Logistics Director",team_member2_bio:"Specialist in sea and air freight, customs clearance across Uganda, Kenya, Tanzania, and Rwanda.",
+            team_member3_name:"Grace Mukamana",team_member3_role:"Client Relations",team_member3_bio:"8 years in client support across East and Central Africa. Fluent in English, French, and Swahili.",
+            team_wechat_aria:"Get WeChat ID",
+            contact_eyebrow:"Get In Touch",contact_title_line1:"Ready to start importing",contact_title_line2:"from China to Africa?",
+            contact_sub:"Send us your product list, a photo, or just say hello. We reply within 24 hours — usually much faster.",
+            contact_wa_label:"WhatsApp",contact_wa_number:"+86 199 4127 2750",contact_wa_badge:"Fastest reply",
+            contact_wc_label:"WeChat",contact_wc_sub:"Scan to connect",contact_phone_label:"Phone",contact_phone_number:"+86 153 5699 2750",
+            contact_email_label:"Email",contact_email_address:"info@youlantrading.com",
+            contact_qr_title:"Scan with WeChat",contact_qr_id:"WeChat ID: omuntuwawansi88",contact_qr_note:"Also available: +86 199 4127 2750",
+            contact_address:"7/F, No. 647 North Worker Road, Yiwu, China",contact_hours:"Mon – Sat  ·  09:00 – 18:00 CST (GMT+8)",
+            contact_reply:"We reply to all enquiries within 24 hours",contact_form_title:"Send us a message",
+            contact_form_sub:"Tell us what you need from China — we'll find it and price it for you.",
+            contact_label_name:"Full name",contact_label_email:"Email address",contact_label_phone:"WhatsApp / Phone",
+            contact_label_country:"Your country",contact_label_message:"What do you need?",
+            contact_placeholder_name:"e.g. Moses Okello",contact_placeholder_email:"you@company.com",
+            contact_placeholder_phone:"+256 700 123 456",contact_placeholder_message:"Tell us what products you want to source, quantities, destination, or any questions…",
+            contact_country_select:"Select your country…",contact_country_uganda:"🇺🇬 Uganda",contact_country_kenya:"🇰🇪 Kenya",
+            contact_country_rwanda:"🇷🇼 Rwanda",contact_country_tanzania:"🇹🇿 Tanzania",contact_country_ethiopia:"🇪🇹 Ethiopia",
+            contact_country_drc:"🇨🇩 DR Congo",contact_country_nigeria:"🇳🇬 Nigeria",contact_country_ghana:"🇬🇭 Ghana",
+            contact_country_other:"🌍 Other African country",contact_submit:"Send Message",contact_sending:"Sending…",
+            contact_success_title:"Message sent!",contact_success_text:"We'll be in touch within 24 hours. You can also reach us directly on WhatsApp.",
+            contact_success_wa_btn:"Chat on WhatsApp",
+            why_eyebrow:"Why Choose Us",why_title_line1:"Not just a forwarder —",why_title_line2:"your partner in China",
+            why_badge:"Official Recognition · 2025",why_cred_org:"Yiwu China-Africa<br>Chamber of Commerce",
+            why_cred_title:"\"Outstanding African<br>Business Chair\"",
+            why_cred_sub:"Officially recognised by two Yiwu government institutions — the China-Africa Chamber of Commerce and the People's Association for Friendship with Foreign Countries.",
+            why_stat_years:"Years in China-Africa trade",why_stat_shipments:"Shipments delivered",
+            why_b_title:"No language barrier",why_b_body:"Our team is fluent in Chinese, English, and Swahili — we negotiate with factories in Mandarin and brief you in the language you trust.",
+            why_c_title:"Dual presence",why_c_body:"Physically present in Yiwu, China AND on the ground in East Africa. We don't manage from a distance — we are where your goods are.",
+            why_c_yiwu:"Yiwu, China",why_c_africa:"East Africa",
+            why_d_title:"100% transparency",why_d_body:"Photo & video reports before every shipment. You see the goods, approve, then we ship. Zero surprises at your door.",
+            why_d_check1:"Pre-shipment photo reports",why_d_check2:"Live shipment tracking",why_d_check3:"Payment receipts for every transfer",
+            why_steps_label:"How it works in 5 steps",why_step1_title:"Send us your list",why_step1_desc:"Product photos or descriptions",
+            why_step2_title:"We find suppliers",why_step2_desc:"Best price & quality",why_step3_title:"You approve & pay",
+            why_step3_desc:"Secure transfer via your method",why_step4_title:"We inspect & report",why_step4_desc:"Photos & video confirmation",
+            why_step5_title:"Delivered to your door",why_step5_desc:"Customs cleared, door-to-door",why_cta:"Start now"
+        },
+        zh: {
+            home:"首页",services:"服务",stories:"客户故事",track:"追踪包裹",why_us:"为什么选择我们",gallery:"图库",team:"团队",get_quote:"获取报价",
+            footer_tagline:"从中国到非洲 —<br>我们助您实现。",footer_services:"服务",
+            sourcing:"采购与供应",inspection:"质量检验",shipping:"货运与物流",
+            payments:"供应商付款",warehouse:"仓储与集拼",travel:"差旅与商务支持",
+            footer_ship_to:"我们运往",uganda:"🇺🇬 乌干达",kenya:"🇰🇪 肯尼亚",rwanda:"🇷🇼 卢旺达",tanzania:"🇹🇿 坦桑尼亚",
+            all_africa:"🌍 所有非洲国家",worldwide:"🌐 全球 (整箱)",footer_contact:"联系我们",
+            hero_badge:"2025年杰出非洲商业主席 · 义乌中非商会",
+            hero_headline_line1:"您值得信赖的",hero_headline_line2:"中国 ↔ 非洲",hero_headline_line3:"贸易伙伴",
+            hero_sub1:"采购",hero_sub2:"质量检验",hero_sub3:"物流",hero_sub4:"报关清关",
+            hero_sub5:"从中国义乌到乌干达、肯尼亚、卢旺达、坦桑尼亚及全非洲。",
+            stat_years:"年经验",stat_countries:"非洲国家",stat_reply:"回复保证",
+            btn_start:"开始采购",btn_quote:"获取报价",btn_whatsapp:"WhatsApp联系",
+            ticker_label:"信赖与合作",
+            services_eyebrow:"我们的服务",services_title_line1:"您需要的一切",services_title_line2:"从中国到非洲",
+            services_sub:"我们不仅仅是货运代理 — 我们是您在中国完整的采购合作伙伴。",
+            service1_name:"采购与供应",service1_desc:"直接对接义乌工厂 — 全球最大的批发市场。",service1_chip1:"工厂审核",service1_chip2:"起订量谈判",service1_chip3:"订单管理",service1_chip4:"价格对比",
+            service2_name:"质量检验",service2_desc:"货物离开中国前，我们的团队会核实数量、质量和规格。",service2_chip1:"现场检查",service2_chip2:"照片报告",service2_chip3:"视频演示",service2_chip4:"合规文件",
+            service3_name:"货运与物流",service3_desc:"海运（拼箱/整箱）和空运至所有非洲国家。",service3_chip1:"拼箱/整箱",service3_chip2:"空运",service3_chip3:"门到门",service3_chip4:"实时追踪",
+            route_uganda:"🇺🇬 乌干达",route_kenya:"🇰🇪 肯尼亚",route_rwanda:"🇷🇼 卢旺达",route_tanzania:"🇹🇿 坦桑尼亚",route_all_africa:"🌍 全非洲",
+            service4_name:"供应商付款",service4_desc:"完全透明的安全跨境转账。",
+            service5_name:"仓储与集拼",service5_desc:"将多个供应商的订单整合到一个集装箱中。",service5_chip1:"多供应商合并",service5_chip2:"安全仓储",service5_chip3:"集装箱装货",service5_chip4:"成本节约",
+            service6_name:"差旅与商务支持",service6_desc:"来中国采购？我们处理一切。",service6_chip1:"机场接机",service6_chip2:"工厂参观",service6_chip3:"斯瓦希里语翻译",service6_chip4:"医疗旅游",
+            services_cta_title:"需要未列出的东西？",services_cta_text:"告诉我们您想从中国购买什么。",services_cta_button:"联系我们",
+            testi_eyebrow:"客户故事",testi_title_line1:"深受贸易商信赖",testi_title_line2:"遍及东非",
+            metric_shipments:"已交付货物",metric_rating:"客户平均评分",metric_countries:"服务的非洲国家",metric_response:"回复保证",
+            track_eyebrow:"货物追踪",track_title_line1:"全程追踪您的货物",track_title_line2:"每一步都清晰可见",
+            track_sub:"输入您的优缆货运单号，即可实时查看货物位置。",track_form_label:"货运单号",track_input_placeholder:"例如 YL-123456789",track_submit:"追踪",track_hint_label:"试试：",
+            track_badge:"已定位包裹",track_stat_stage:"当前阶段",track_stat_dest:"目的地",track_stat_eta:"预计到达",
+            track_idle_text:"输入上方货运单号后，您的货物详情将显示在此处。",track_idle_all_africa:"🌍 全非洲",
+            map_legend_origin:"义乌（始发地）",map_legend_dest:"目的地",map_legend_cargo:"您的货物",
+            track_map_idle:"输入货运单号即可在地图上查看实时路线",track_cta_title:"还没有货运单号？",
+            track_cta_text:"开始新订单，24小时内为您提供单号。",track_cta_button:"WhatsApp联系",
+            gallery_eyebrow:"幕后花絮",gallery_title_line1:"真实的人。真实的货物。",gallery_title_line2:"真实的结果。",
+            gallery_sub:"义乌工厂、宁波港装柜、坎帕拉客户拜访。",
+            gallery_tag_0:"采购",gallery_caption_0:"义乌国际商贸城 — 每一件产品的旅程从这里开始",
+            gallery_tag_1:"检验",gallery_caption_1:"每个集装箱装货前的现场质量检查",
+            gallery_tag_2:"物流",gallery_caption_2:"宁波港集装箱装货 — 驶往东非",
+            gallery_tag_3:"仓储",gallery_caption_3:"义乌集拼仓库 — 多供应商订单，一个集装箱",
+            gallery_tag_4:"支付",gallery_caption_4:"安全支付处理 — 从Airtel Money到银行转账",
+            gallery_tag_5:"差旅支持",gallery_caption_5:"为抵达义乌的非洲客户提供工厂参观导览",
+            gallery_social_label:"关注我们的旅程",gallery_insta_label:"Instagram",gallery_insta_handle:"@omuntuw",
+            gallery_wa_label:"WhatsApp",gallery_wa_number:"+86 199 4127 2750",gallery_wc_label:"微信",gallery_wc_sub:"扫码联系",
+            gallery_qr_title:"用微信扫描",gallery_qr_id:"微信号: omuntuwawansi88",gallery_qr_note:"工作时间内2小时回复",
+            team_eyebrow:"我们的团队",team_title_line1:"让中非贸易",team_title_line2:"顺利运作的人",
+            team_sub:"精通中文、英语和斯瓦希里语的多语言团队。",team_founder_badge:"创始人兼CEO",team_founder_name:"Samson Ssenkindu",
+            team_founder_bio:"超过15年连接中国制造商和非洲进口商。前义乌商会理事会成员。",
+            team_award1_title:"2025年杰出非洲商业主席",team_award1_org:"义乌中非商会",
+            team_award2_title:"2025年国际友好代表",team_award2_org:"义乌市人民对外友好协会",
+            team_wa_btn:"WhatsApp",team_wc_btn:"微信",team_wc_label:"微信号：",team_wc_hint:"— 在微信应用中搜索添加",
+            team_member1_name:"李伟",team_member1_role:"采购主管",team_member1_bio:"在义乌市场有10年以上经验。",
+            team_member2_name:"James Mwangi",team_member2_role:"物流总监",team_member2_bio:"专注于海运和空运，处理各国报关清关。",
+            team_member3_name:"Grace Mukamana",team_member3_role:"客户关系",team_member3_bio:"在东非和中非从事客户支持8年。",
+            team_wechat_aria:"获取微信号",
+            contact_eyebrow:"联系我们",contact_title_line1:"准备好从中国",contact_title_line2:"进口到非洲了吗？",
+            contact_sub:"发送您的产品清单、照片或直接打个招呼。24小时内回复。",
+            contact_wa_label:"WhatsApp",contact_wa_number:"+86 199 4127 2750",contact_wa_badge:"回复最快",
+            contact_wc_label:"微信",contact_wc_sub:"扫码联系",contact_phone_label:"电话",contact_phone_number:"+86 153 5699 2750",
+            contact_email_label:"邮箱",contact_email_address:"info@youlantrading.com",
+            contact_qr_title:"用微信扫描",contact_qr_id:"微信号: omuntuwawansi88",contact_qr_note:"也可通过电话联系: +86 199 4127 2750",
+            contact_address:"中国浙江省义乌市北工路647号7楼",contact_hours:"周一至周六 · 09:00 – 18:00 CST",
+            contact_reply:"所有咨询24小时内回复",contact_form_title:"给我们留言",
+            contact_form_sub:"告诉我们您需要从中国采购什么。",contact_label_name:"姓名",contact_label_email:"邮箱地址",
+            contact_label_phone:"WhatsApp / 电话",contact_label_country:"您的国家",contact_label_message:"您需要什么？",
+            contact_placeholder_name:"例如 王明",contact_placeholder_email:"you@company.com",
+            contact_placeholder_phone:"+256 700 123 456",contact_placeholder_message:"请告诉我们您想采购的产品…",
+            contact_country_select:"请选择您的国家…",contact_country_uganda:"🇺🇬 乌干达",contact_country_kenya:"🇰🇪 肯尼亚",
+            contact_country_rwanda:"🇷🇼 卢旺达",contact_country_tanzania:"🇹🇿 坦桑尼亚",contact_country_ethiopia:"🇪🇹 埃塞俄比亚",
+            contact_country_drc:"🇨🇩 刚果(金)",contact_country_nigeria:"🇳🇬 尼日利亚",contact_country_ghana:"🇬🇭 加纳",
+            contact_country_other:"🌍 其他非洲国家",contact_submit:"发送消息",contact_sending:"发送中…",
+            contact_success_title:"消息已发送！",contact_success_text:"我们将在24小时内与您联系。",contact_success_wa_btn:"在WhatsApp上聊天",
+            why_eyebrow:"为什么选择我们",why_title_line1:"不只是货运代理 —",why_title_line2:"您在中国的合作伙伴",
+            why_badge:"官方认可 · 2025",why_cred_org:"义乌中非商会",why_cred_title:"\"杰出非洲商业主席\"",
+            why_cred_sub:"获得义乌两个政府机构的正式认可。",why_stat_years:"中非贸易经验年数",why_stat_shipments:"已交付货物",
+            why_b_title:"没有语言障碍",why_b_body:"我们的团队精通中文、英语和斯瓦希里语。",
+            why_c_title:"双重存在",why_c_body:"在中国义乌和东非实地都有实体存在。",why_c_yiwu:"中国义乌",why_c_africa:"东非",
+            why_d_title:"100%透明",why_d_body:"每次发货前提供照片和视频报告。",
+            why_d_check1:"发货前照片报告",why_d_check2:"实时货物跟踪",why_d_check3:"每笔转账的付款凭证",
+            why_steps_label:"5步简易流程",why_step1_title:"发送您的清单",why_step1_desc:"产品照片或描述",
+            why_step2_title:"我们找供应商",why_step2_desc:"最佳价格与质量",why_step3_title:"您批准并付款",
+            why_step3_desc:"通过您选择的方式安全转账",why_step4_title:"我们检验并报告",why_step4_desc:"照片与视频确认",
+            why_step5_title:"送货上门",why_step5_desc:"清关完成，门到门",why_cta:"立即开始"
+        },
+        sw: {
+            home:"Nyumbani",services:"Huduma",stories:"Hadithi",track:"Fuatilia",why_us:"Kwa Nini Sisi",gallery:"Nyumba ya Picha",team:"Timu",get_quote:"Pata Nukuu",
+            footer_tagline:"Kutoka China hadi Afrika —<br>Tunaifanya Iwezekane.",footer_services:"Huduma",
+            sourcing:"Utafutaji wa Bidhaa",inspection:"Ukaguzi wa Ubora",shipping:"Usafirishaji na Logistics",
+            payments:"Malipo kwa Wasambazaji",warehouse:"Ghala na Mkusanyiko",travel:"Usaidizi wa Safari na Biashara",
+            footer_ship_to:"Tunasafirisha Kwenda",uganda:"🇺🇬 Uganda",kenya:"🇰🇪 Kenya",rwanda:"🇷🇼 Rwanda",tanzania:"🇹🇿 Tanzania",
+            all_africa:"🌍 Nchi Zote za Afrika",worldwide:"🌐 Duniani Kote (FCL)",footer_contact:"Wasiliana Nasi",
+            hero_badge:"2025 Mwenyekiti Bora wa Biashara za Kiafrika · Chama cha China-Africa Yiwu",
+            hero_headline_line1:"Mshirika Wako",hero_headline_line2:"China ↔ Afrika",hero_headline_line3:"Anayeaminika",
+            hero_sub1:"Utafutaji",hero_sub2:"Ukaguzi wa Ubora",hero_sub3:"Usafirishaji",hero_sub4:"Usafirishaji wa Forodha",
+            hero_sub5:"Kutoka Yiwu, China hadi Uganda, Kenya, Rwanda, Tanzania na Afrika nzima.",
+            stat_years:"Miaka ya Uzoefu",stat_countries:"Nchi za Afrika",stat_reply:"Dhamana ya Kujibu",
+            btn_start:"Anza Kutafuta",btn_quote:"Pata Nukuu",btn_whatsapp:"WhatsApp Us",
+            ticker_label:"Wanaotumiwa na Kushirikishwa",
+            services_eyebrow:"Huduma Zetu",services_title_line1:"Kila unachohitaji",services_title_line2:"kutoka China hadi Afrika",
+            services_sub:"Sisi sio tu msafirishaji — sisi ni mshirika wako kamili wa ununuzi nchini China.",
+            service1_name:"Utafutaji na Ununuzi",service1_desc:"Upatikanaji wa moja kwa moja kiwandani Yiwu.",service1_chip1:"Ukaguzi wa Kiwanda",service1_chip2:"Majadiliano ya MOQ",service1_chip3:"Usimamizi wa Maagizo",service1_chip4:"Ulinganisho wa Bei",
+            service2_name:"Ukaguzi wa Ubora",service2_desc:"Kabla ya bidhaa yoyote kuondoka China, timu yetu huthibitisha ubora.",service2_chip1:"Ukaguzi wa Maeneo",service2_chip2:"Ripoti za Picha",service2_chip3:"Video za Maelezo",service2_chip4:"Nyaraka za Uzingatiaji",
+            service3_name:"Usafirishaji na Logistics",service3_desc:"Usafirishaji wa baharini na anga hadi nchi zote za Afrika.",service3_chip1:"LCL / FCL",service3_chip2:"Usafirishaji wa Anga",service3_chip3:"Mlango hadi Mlango",service3_chip4:"Ufuatiliaji wa Moja kwa Moja",
+            route_uganda:"🇺🇬 Uganda",route_kenya:"🇰🇪 Kenya",route_rwanda:"🇷🇼 Rwanda",route_tanzania:"🇹🇿 Tanzania",route_all_africa:"🌍 Afrika Nzima",
+            service4_name:"Malipo kwa Wasambazaji",service4_desc:"Uhamisho salama wa kuvuka mipaka kwa uwazi kamili.",
+            service5_name:"Ghala na Mkusanyiko",service5_desc:"Tuma maagizo kutoka kwa wasambazaji wengi hadi kwenye ghala letu.",service5_chip1:"Muunganisho wa Wasambazaji Wengi",service5_chip2:"Uhifadhi Salama",service5_chip3:"Upakiaji wa Kontena",service5_chip4:"Uokoaji wa Gharama",
+            service6_name:"Usaidizi wa Safari na Biashara",service6_desc:"Unatembelea China kununua? Tunashughulikia kila kitu.",service6_chip1:"Kukua Uwanja wa Ndege",service6_chip2:"Ziara za Kiwanda",service6_chip3:"Mkalimani wa Kiswahili",service6_chip4:"Utalii wa Matibabu",
+            services_cta_title:"Unahitaji kitu ambacho hakijaorodheshwa?",services_cta_text:"Tuambie unachotaka kutoka China.",services_cta_button:"Wasiliana Nasi",
+            testi_eyebrow:"Hadithi za Wateja",testi_title_line1:"Wanaotumika na Wafanyabiashara",testi_title_line2:"kote Afrika Mashariki",
+            metric_shipments:"Usafirishaji Uliotolewa",metric_rating:"Wastani wa Ukadiriaji wa Wateja",metric_countries:"Nchi za Afrika Zinazohudumiwa",metric_response:"Dhamana ya Kujibu",
+            track_eyebrow:"Ufuatiliaji wa Usafirishaji",track_title_line1:"Fuata shehena yako",track_title_line2:"hatua kwa hatua",
+            track_sub:"Weka nambari yako ya ufuatiliaji ya Youlan.",track_form_label:"Nambari ya ufuatiliaji",track_input_placeholder:"mfano YL-123456789",track_submit:"Fuatilia",track_hint_label:"Jaribu:",
+            track_badge:"Shehena Imepatikana",track_stat_stage:"Hatua ya sasa",track_stat_dest:"Mahali pa kupeleka",track_stat_eta:"Muda wa kuwasili",
+            track_idle_text:"Taarifa za usafirishaji wako zitaonekana hapa.",track_idle_all_africa:"🌍 Afrika Nzima",
+            map_legend_origin:"Yiwu (Chanzo)",map_legend_dest:"Lengo",map_legend_cargo:"Shehena yako",
+            track_map_idle:"Ingiza nambari ya ufuatiliaji kuona njia kwenye ramani",track_cta_title:"Bado huna nambari ya ufuatiliaji?",
+            track_cta_text:"Anza agizo jipya na tutakutumia ndani ya masaa 24.",track_cta_button:"WhatsApp Us",
+            gallery_eyebrow:"Nyuma ya Pazia",gallery_title_line1:"Watu halisi. Usafirishaji halisi.",gallery_title_line2:"Matokeo halisi.",
+            gallery_sub:"Sakafu za viwanda Yiwu, upakiaji wa makontena Ningbo, matembezi ya wateja Kampala.",
+            gallery_tag_0:"Utafutaji",gallery_caption_0:"Jiji la Biashara la Kimataifa la Yiwu",
+            gallery_tag_1:"Ukaguzi",gallery_caption_1:"Ukaguzi wa ubora kwenye eneo kabla ya kupakia",
+            gallery_tag_2:"Usafirishaji",gallery_caption_2:"Upakiaji wa kontena Bandari ya Ningbo",
+            gallery_tag_3:"Ghala",gallery_caption_3:"Ghala letu la mkusanyiko la Yiwu",
+            gallery_tag_4:"Malipo",gallery_caption_4:"Usindikaji salama wa malipo",
+            gallery_tag_5:"Usaidizi wa Safari",gallery_caption_5:"Ziara za viwanda kwa wateja wa Kiafrika",
+            gallery_social_label:"Fuata safari yetu",gallery_insta_label:"Instagram",gallery_insta_handle:"@omuntuw",
+            gallery_wa_label:"WhatsApp",gallery_wa_number:"+86 199 4127 2750",gallery_wc_label:"WeChat",gallery_wc_sub:"Skani QR kuwasiliana",
+            gallery_qr_title:"Skani na WeChat",gallery_qr_id:"Kitambulisho cha WeChat: omuntuwawansi88",gallery_qr_note:"Inajibu ndani ya saa 2 wakati wa saa za kazi",
+            team_eyebrow:"Timu Yetu",team_title_line1:"Watu wanaofanya",team_title_line2:"biashara ya China–Afrika ifanye kazi",
+            team_sub:"Timu yenye lugha nyingi inayozungumza Kichina, Kiingereza, na Kiswahili.",
+            team_founder_badge:"Mwanzilishi na Mkurugenzi Mtendaji",team_founder_name:"Samson Ssenkindu",
+            team_founder_bio:"Zaidi ya miaka 15 kuunganisha wazalishaji wa China na waagizaji wa Afrika.",
+            team_award1_title:"2025 Mwenyekiti Bora wa Biashara za Kiafrika",team_award1_org:"Chama cha China-Africa Yiwu",
+            team_award2_title:"2025 Mwakilishi wa Urafiki wa Kimataifa",team_award2_org:"Chama cha Watu wa Yiwu kwa Urafiki wa Kigeni",
+            team_wa_btn:"WhatsApp",team_wc_btn:"WeChat",team_wc_label:"Kitambulisho cha WeChat: ",team_wc_hint:"— Tafuta kwenye programu ya WeChat",
+            team_member1_name:"Li Wei",team_member1_role:"Mkuu wa Utafutaji",team_member1_bio:"Zaidi ya miaka 10 katika soko la Yiwu.",
+            team_member2_name:"James Mwangi",team_member2_role:"Mkurugenzi wa Usafirishaji",team_member2_bio:"Mtaalamu wa usafirishaji wa baharini na anga.",
+            team_member3_name:"Grace Mukamana",team_member3_role:"Mahusiano ya Wateja",team_member3_bio:"Miaka 8 katika usaidizi wa wateja kote Afrika Mashariki na Kati.",
+            team_wechat_aria:"Pata Kitambulisho cha WeChat",
+            contact_eyebrow:"Wasiliana Nasi",contact_title_line1:"Uko tayari kuanza kuagiza",contact_title_line2:"kutoka China hadi Afrika?",
+            contact_sub:"Tutumie orodha yako ya bidhaa au sema hujambo. Tunajibu ndani ya masaa 24.",
+            contact_wa_label:"WhatsApp",contact_wa_number:"+86 199 4127 2750",contact_wa_badge:"Jibu la haraka",
+            contact_wc_label:"WeChat",contact_wc_sub:"Skani kuwasiliana",contact_phone_label:"Simu",contact_phone_number:"+86 153 5699 2750",
+            contact_email_label:"Barua pepe",contact_email_address:"info@youlantrading.com",
+            contact_qr_title:"Skani kwa WeChat",contact_qr_id:"Kitambulisho cha WeChat: omuntuwawansi88",contact_qr_note:"Pia inapatikana: +86 199 4127 2750",
+            contact_address:"7/F, No. 647 North Worker Road, Yiwu, China",contact_hours:"Jumatatu – Jumamosi · 09:00 – 18:00 CST",
+            contact_reply:"Tunajibu maswali yote ndani ya masaa 24",contact_form_title:"Tutumie ujumbe",
+            contact_form_sub:"Tuambie unachohitaji kutoka China.",contact_label_name:"Jina kamili",contact_label_email:"Barua pepe",
+            contact_label_phone:"WhatsApp / Simu",contact_label_country:"Nchi yako",contact_label_message:"Unahitaji nini?",
+            contact_placeholder_name:"mfano Moses Okello",contact_placeholder_email:"you@company.com",
+            contact_placeholder_phone:"+256 700 123 456",contact_placeholder_message:"Tuambie bidhaa unazotaka kusafirisha…",
+            contact_country_select:"Chagua nchi yako…",contact_country_uganda:"🇺🇬 Uganda",contact_country_kenya:"🇰🇪 Kenya",
+            contact_country_rwanda:"🇷🇼 Rwanda",contact_country_tanzania:"🇹🇿 Tanzania",contact_country_ethiopia:"🇪🇹 Ethiopia",
+            contact_country_drc:"🇨🇩 DR Congo",contact_country_nigeria:"🇳🇬 Nigeria",contact_country_ghana:"🇬🇭 Ghana",
+            contact_country_other:"🌍 Nchi nyingine ya Afrika",contact_submit:"Tuma Ujumbe",contact_sending:"Inatuma…",
+            contact_success_title:"Ujumbe umetumwa!",contact_success_text:"Tutawasiliana nawe ndani ya masaa 24.",contact_success_wa_btn:"Ongea kwenye WhatsApp",
+            why_eyebrow:"Kwa Nini Sisi",why_title_line1:"Sio tu msafirishaji —",why_title_line2:"mshirika wako nchini China",
+            why_badge:"Utambuzi Rasmi · 2025",why_cred_org:"Chama cha China-Africa Yiwu",why_cred_title:"\"Mwenyekiti Bora wa Biashara\"",
+            why_cred_sub:"Umetambuliwa rasmi na taasisi mbili za serikali ya Yiwu.",why_stat_years:"Miaka katika biashara China-Afrika",why_stat_shipments:"Usafirishaji uliotolewa",
+            why_b_title:"Hakuna kizuizi cha lugha",why_b_body:"Timu yetu inazungumza Kichina, Kiingereza, na Kiswahili.",
+            why_c_title:"Uwepo mara mbili",why_c_body:"Tupo Yiwu, China na Afrika Mashariki.",why_c_yiwu:"Yiwu, China",why_c_africa:"Afrika Mashariki",
+            why_d_title:"Uwazi 100%",why_d_body:"Ripoti za picha na video kabla ya kila usafirishaji.",
+            why_d_check1:"Ripoti za picha kabla ya usafirishaji",why_d_check2:"Ufuatiliaji wa moja kwa moja",why_d_check3:"Stakabadhi za malipo kwa kila uhamisho",
+            why_steps_label:"Inavyofanya kazi katika hatua 5",why_step1_title:"Tutumie orodha yako",why_step1_desc:"Picha au maelezo ya bidhaa",
+            why_step2_title:"Tunatafuta wasambazaji",why_step2_desc:"Bei nzuri na ubora mzuri",why_step3_title:"Wewe unakubali na kulipa",
+            why_step3_desc:"Uhamisho salama",why_step4_title:"Tunakagua na kuripoti",why_step4_desc:"Picha na uthibitisho wa video",
+            why_step5_title:"Imeletwa mlangoni mwako",why_step5_desc:"Forodha imefutwa, mlango hadi mlango",why_cta:"Anza sasa"
+        }
+    };
+
+    var currentLang = localStorage.getItem('youlan_lang') || 'en';
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('youlan_lang', lang);
+        document.querySelectorAll('[data-i18n]').forEach(function(el) {
+            var key = el.getAttribute('data-i18n');
+            if (translations[lang] && translations[lang][key] !== undefined) {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = translations[lang][key];
+                } else {
+                    el.innerHTML = translations[lang][key];
+                }
+            }
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+            var key = el.getAttribute('data-i18n-placeholder');
+            if (translations[lang] && translations[lang][key]) el.placeholder = translations[lang][key];
+        });
+        document.querySelectorAll('.yl-lang-btn').forEach(function(btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+        window.dispatchEvent(new Event('languageChanged'));
+    }
+
+    document.querySelectorAll('.yl-lang-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() { setLanguage(this.getAttribute('data-lang')); });
+    });
+
+    setLanguage(currentLang);
+})();
+
+
+/* ============================================================
+   AI CHAT WIDGET — Youlan Trading Assistant
+   ============================================================ */
+(function () {
+    var SYSTEM_PROMPT = [
+        'You are the Youlan Trading Assistant, a friendly and knowledgeable customer service AI for Yiwu Youlan Trading Co. Ltd (义乌市优缆贸易有限公司).',
+        'ABOUT THE COMPANY: Based in Yiwu, China (7/F, No. 647 North Worker Road). Founded by Samson Ssenkindu, 15+ years China-Africa trade experience.',
+        'Official awards: 2025 Outstanding African Business Chair (Yiwu China-Africa Chamber), 2025 Representative of International Friendship (Yiwu People\'s Association for Foreign Friendship).',
+        'Languages: Chinese, English, Swahili. Contact: WhatsApp +86 199 4127 2750 | +86 153 5699 2750 | info@youlantrading.com',
+        'OUR 8 SERVICES: 1. Product Sourcing & Procurement 2. Quality Inspection (photo/video reports) 3. Shipping & Logistics (LCL/FCL/air to all Africa) 4. Supplier Payments (WeChat Pay, Alipay, Airtel Money, MTN MoMo, bank transfer) 5. Travel & Business Support (airport pickup, factory visits, translation) 6. Warehouse & Consolidation (Yiwu warehouse) 7. Pre-Shipment Photo & Video Reporting 8. Documentation & Compliance',
+        'TRANSIT TIMES: Uganda ~30-45 days sea / 5-7 days air; Kenya ~25-35 days sea / 4-6 days air; Rwanda ~35-45 days sea / 5-7 days air; Tanzania ~28-38 days sea / 5-6 days air.',
+        'HOW IT WORKS: 1. Client sends list/photos → 2. We find suppliers & quote → 3. Client approves & pays → 4. We inspect & send photos/videos → 5. We ship, handle customs, deliver.',
+        'PRICING: LCL per CBM; FCL 20ft or 40ft; air per kg. Direct clients to WhatsApp for exact quotes. Never make up prices.',
+        'INSTRUCTIONS: Be warm and conversational. Keep responses to 2-4 sentences unless detail is needed. Respond in the user\'s language (English, Swahili, or Chinese). For exact prices, always direct to WhatsApp +86 199 4127 2750.'
+    ].join(' ');
+
+    var history = [];
+    var isLoading = false;
+
+    var toggleBtn = document.getElementById('ylChatToggle');
+    var closeBtn  = document.getElementById('ylChatClose');
+    var win       = document.getElementById('ylChatWindow');
+    var body      = document.getElementById('ylChatBody');
+    var input     = document.getElementById('ylChatInput');
+    var sendBtn   = document.getElementById('ylChatSend');
+    var chipsEl   = document.getElementById('ylChatChips');
+    var unreadDot = document.getElementById('ylChatUnread');
+    var openIcon  = document.querySelector('.yl-chat__toggle-icon--open');
+    var closeIcon = document.querySelector('.yl-chat__toggle-icon--close');
+
+    if (!toggleBtn || !win) return;
+
+    var isOpen = false, greeted = false;
+
+    function openChat() {
+        isOpen = true; win.hidden = false;
+        toggleBtn.setAttribute('aria-expanded','true');
+        openIcon.hidden = true; closeIcon.hidden = false;
+        unreadDot.classList.add('is-hidden');
+        if (!greeted) { showGreeting(); greeted = true; }
+        setTimeout(function(){ input.focus(); }, 80);
+    }
+    function closeChat() {
+        isOpen = false; win.hidden = true;
+        toggleBtn.setAttribute('aria-expanded','false');
+        openIcon.hidden = false; closeIcon.hidden = true;
+    }
+    toggleBtn.addEventListener('click', function(){ isOpen ? closeChat() : openChat(); });
+    closeBtn.addEventListener('click', closeChat);
+
+    function showGreeting() {
+        addBot("👋 Hi! I'm the Youlan Trading Assistant.\n\nI can help with sourcing from China, shipping to Africa, quality inspection, payments, and more. What would you like to know?");
+    }
+
+    function addBot(t) { body.appendChild(makeBubble('bot',t)); scrollEnd(); }
+    function addUser(t) { body.appendChild(makeBubble('user',t)); scrollEnd(); }
+    function makeBubble(role, text) {
+        var wrap = document.createElement('div');
+        wrap.className = 'yl-chat__msg yl-chat__msg--'+role;
+        if (role==='bot') {
+            var av = document.createElement('div');
+            av.className='yl-chat__msg-avatar'; av.textContent='✦';
+            wrap.appendChild(av);
+        }
+        var bub = document.createElement('div');
+        bub.className='yl-chat__bubble';
+        bub.innerHTML = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+        wrap.appendChild(bub); return wrap;
+    }
+    function scrollEnd() { body.scrollTop = body.scrollHeight; }
+
+    var typingEl = null;
+    function showTyping() {
+        typingEl = document.createElement('div');
+        typingEl.className='yl-chat__msg yl-chat__msg--bot yl-chat__typing';
+        var av=document.createElement('div'); av.className='yl-chat__msg-avatar'; av.textContent='✦';
+        var bub=document.createElement('div'); bub.className='yl-chat__bubble';
+        bub.innerHTML='<div class="yl-chat__dot"></div><div class="yl-chat__dot"></div><div class="yl-chat__dot"></div>';
+        typingEl.appendChild(av); typingEl.appendChild(bub);
+        body.appendChild(typingEl); scrollEnd();
+    }
+    function hideTyping() { if(typingEl&&typingEl.parentNode){typingEl.parentNode.removeChild(typingEl);typingEl=null;} }
+
+    function send(txt) {
+        txt = (txt||input.value).trim();
+        if (!txt||isLoading) return;
+        if (chipsEl) chipsEl.style.display='none';
+        addUser(txt); input.value=''; resize(); sendBtn.disabled=true; isLoading=true;
+        history.push({role:'user',content:txt}); showTyping();
+        fetch('https://api.anthropic.com/v1/messages',{
+            method:'POST',
+            headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+            body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:400,system:SYSTEM_PROMPT,messages:history})
+        })
+        .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+        .then(function(d){
+            hideTyping();
+            var reply=d.content&&d.content[0]&&d.content[0].text?d.content[0].text:"I'm having trouble right now. Please reach us on WhatsApp: +86 199 4127 2750";
+            history.push({role:'assistant',content:reply}); addBot(reply);
+        })
+        .catch(function(){hideTyping();addBot("Sorry, connection issue. Please reach us on WhatsApp: +86 199 4127 2750");})
+        .finally(function(){isLoading=false;sendBtn.disabled=input.value.trim()==='';});
+    }
+
+    function resize(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,100)+'px';}
+    input.addEventListener('input',function(){sendBtn.disabled=input.value.trim()==='';resize();});
+    input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!sendBtn.disabled)send();}});
+    sendBtn.addEventListener('click',function(){send();});
+    if(chipsEl){chipsEl.querySelectorAll('.yl-chat__chip').forEach(function(c){c.addEventListener('click',function(){send(c.dataset.msg);});});}
+
+    setTimeout(function(){if(!isOpen)unreadDot.classList.remove('is-hidden');},3000);
+})();
+</script>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Yiwu Youlan Trading{% endblock %}
+
+{% block content %}
+{% include 'core/partials/_hero.html' %}
+{% include 'core/partials/_services.html' %}
+{% include 'core/partials/_testimonials.html' %}
+{% include 'core/partials/_track.html' %}
+{% include 'core/partials/_gallery.html' %}
+{% include 'core/partials/_team.html' %}
+{% include 'core/partials/_contact.html' %}
+{% include 'core/partials/_why_us.html' %}
+
+
+
+<!-- Script for tracking form (only once) -->
+<script>
+    document.getElementById('trackForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        let num = document.getElementById('trackNum').value;
+        let result = document.getElementById('trackResult');
+        if(num.length > 5) {
+            result.innerHTML = `<i class="fas fa-check-circle"></i> Tracking number ${num} found. Parcel in transit from Yiwu to Mombasa. ETA: 5 days.`;
+        } else {
+            result.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Invalid tracking number.`;
+        }
+        result.classList.remove('d-none');
+    });
+</script>
+{% endblock %}

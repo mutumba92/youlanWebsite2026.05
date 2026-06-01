@@ -1,0 +1,775 @@
+{% load static %}
+
+<!-- ============================================================
+     YOULAN TRADING — SERVICES SECTION
+     File: templates/core/partials/services.html
+     ============================================================ -->
+
+<section id="services" class="yl-services">
+    <div class="container">
+
+        <!-- ── Section header ── -->
+        <div class="yl-services__header" data-aos="fade-up">
+            <div class="yl-services__eyebrow">
+                <span class="yl-services__eyebrow-line"></span>
+                <span data-i18n="services_eyebrow">Our Services</span>
+                <span class="yl-services__eyebrow-line"></span>
+            </div>
+            <h2 class="yl-services__title">
+                <span data-i18n="services_title_line1">Everything you need</span><br>
+                <em data-i18n="services_title_line2">from China to Africa</em>
+            </h2>
+            <p class="yl-services__sub" data-i18n="services_sub">
+                We are not just a freight forwarder — we are your complete buying partner in China.
+                One team handles sourcing, payments, inspection, shipping, and delivery.
+            </p>
+        </div>
+
+        <!-- ── Desktop: editorial grid  |  Mobile: horizontal scroll strip ──
+             The same 6 cards serve both layouts via CSS only — no JS duplication -->
+        <div class="yl-sg" id="ylServiceGrid">
+
+            <!-- Card 1 – Sourcing & Procurement -->
+            <div class="yl-sg__card" data-index="1" data-aos="fade-up" data-aos-delay="0">
+                <div class="yl-sg__bg yl-sg__bg--sourcing"></div>
+                <div class="yl-sg__overlay"></div>
+                <span class="yl-sg__num" aria-hidden="true">01</span>
+                <div class="yl-sg__body">
+                    <div class="yl-sg__icon"><i class="fas fa-boxes" aria-hidden="true"></i></div>
+                    <h3 class="yl-sg__name" data-i18n="service1_name">Sourcing &amp; Procurement</h3>
+                    <p class="yl-sg__desc" data-i18n="service1_desc">Direct factory access in Yiwu — the world's largest wholesale market. We negotiate prices, manage MOQs, and track every order on your behalf.</p>
+                    <div class="yl-sg__chips">
+                        <span data-i18n="service1_chip1">Factory Audits</span>
+                        <span data-i18n="service1_chip2">MOQ Negotiation</span>
+                        <span data-i18n="service1_chip3">Order Management</span>
+                        <span data-i18n="service1_chip4">Price Comparison</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 – Quality Inspection -->
+            <div class="yl-sg__card" data-index="2" data-aos="fade-up" data-aos-delay="60">
+                <div class="yl-sg__bg yl-sg__bg--inspection"></div>
+                <div class="yl-sg__overlay"></div>
+                <span class="yl-sg__num" aria-hidden="true">02</span>
+                <div class="yl-sg__body">
+                    <div class="yl-sg__icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></div>
+                    <h3 class="yl-sg__name" data-i18n="service2_name">Quality Inspection</h3>
+                    <p class="yl-sg__desc" data-i18n="service2_desc">Before anything leaves China, our team verifies quantity, quality, and specifications. You receive photos and videos — and you approve before we ship.</p>
+                    <div class="yl-sg__chips">
+                        <span data-i18n="service2_chip1">On-site Checks</span>
+                        <span data-i18n="service2_chip2">Photo Reports</span>
+                        <span data-i18n="service2_chip3">Video Walkthroughs</span>
+                        <span data-i18n="service2_chip4">Compliance Docs</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 – Shipping & Logistics -->
+            <div class="yl-sg__card yl-sg__card--accent" data-index="3" data-aos="fade-up" data-aos-delay="120">
+                <div class="yl-sg__bg yl-sg__bg--shipping"></div>
+                <div class="yl-sg__overlay"></div>
+                <span class="yl-sg__num" aria-hidden="true">03</span>
+                <div class="yl-sg__body">
+                    <div class="yl-sg__icon"><i class="fas fa-ship" aria-hidden="true"></i></div>
+                    <h3 class="yl-sg__name" data-i18n="service3_name">Shipping &amp; Logistics</h3>
+                    <p class="yl-sg__desc" data-i18n="service3_desc">Sea (LCL &amp; FCL) and air freight to Uganda, Kenya, Rwanda, Tanzania, and all African countries. We handle export clearance in China and import clearance at your port.</p>
+                    <div class="yl-sg__chips">
+                        <span data-i18n="service3_chip1">LCL / FCL</span>
+                        <span data-i18n="service3_chip2">Air Freight</span>
+                        <span data-i18n="service3_chip3">Door-to-Door</span>
+                        <span data-i18n="service3_chip4">Real-time Tracking</span>
+                    </div>
+                    <div class="yl-sg__routes">
+                        <span class="yl-sg__route-tag" data-i18n="route_uganda">🇺🇬 Uganda</span>
+                        <span class="yl-sg__route-tag" data-i18n="route_kenya">🇰🇪 Kenya</span>
+                        <span class="yl-sg__route-tag" data-i18n="route_rwanda">🇷🇼 Rwanda</span>
+                        <span class="yl-sg__route-tag" data-i18n="route_tanzania">🇹🇿 Tanzania</span>
+                        <span class="yl-sg__route-tag" data-i18n="route_all_africa">🌍 All Africa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 – Supplier Payments -->
+            <div class="yl-sg__card" data-index="4" data-aos="fade-up" data-aos-delay="0">
+                <div class="yl-sg__bg yl-sg__bg--payments"></div>
+                <div class="yl-sg__overlay"></div>
+                <span class="yl-sg__num" aria-hidden="true">04</span>
+                <div class="yl-sg__body">
+                    <div class="yl-sg__icon"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
+                    <h3 class="yl-sg__name" data-i18n="service4_name">Supplier Payments</h3>
+                    <p class="yl-sg__desc" data-i18n="service4_desc">Secure cross-border transfers with full transparency. We accept African mobile money and pay Chinese suppliers directly — competitive forex, no hidden fees.</p>
+                    <div class="yl-sg__payment-methods">
+                        <div class="yl-sg__pay-row">
+                            <span class="yl-sg__pay-chip" style="--pay-color:#2DC100;"><i class="fab fa-weixin"></i> WeChat Pay</span>
+                            <span class="yl-sg__pay-chip" style="--pay-color:#1677FF;"><i class="fab fa-alipay"></i> Alipay</span>
+                            <span class="yl-sg__pay-chip" style="--pay-color:#E4003A;"><i class="fas fa-mobile-alt"></i> Airtel Money</span>
+                            <span class="yl-sg__pay-chip" style="--pay-color:#FFC000;"><i class="fas fa-mobile-alt"></i> MTN MoMo</span>
+                            <span class="yl-sg__pay-chip" style="--pay-color:#2A6EB0;"><i class="fas fa-university"></i> Bank Transfer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 – Warehouse & Consolidation -->
+            <div class="yl-sg__card" data-index="5" data-aos="fade-up" data-aos-delay="60">
+                <div class="yl-sg__bg yl-sg__bg--warehouse"></div>
+                <div class="yl-sg__overlay"></div>
+                <span class="yl-sg__num" aria-hidden="true">05</span>
+                <div class="yl-sg__body">
+                    <div class="yl-sg__icon"><i class="fas fa-warehouse" aria-hidden="true"></i></div>
+                    <h3 class="yl-sg__name" data-i18n="service5_name">Warehouse &amp; Consolidation</h3>
+                    <p class="yl-sg__desc" data-i18n="service5_desc">Send orders from multiple suppliers to our Yiwu warehouse. We consolidate everything into one container, slashing your per-unit shipping cost significantly.</p>
+                    <div class="yl-sg__chips">
+                        <span data-i18n="service5_chip1">Multi-supplier Merge</span>
+                        <span data-i18n="service5_chip2">Secure Storage</span>
+                        <span data-i18n="service5_chip3">Container Loading</span>
+                        <span data-i18n="service5_chip4">Cost Savings</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 – Travel & Business Support -->
+            <div class="yl-sg__card" data-index="6" data-aos="fade-up" data-aos-delay="120">
+                <div class="yl-sg__bg yl-sg__bg--travel"></div>
+                <div class="yl-sg__overlay"></div>
+                <span class="yl-sg__num" aria-hidden="true">06</span>
+                <div class="yl-sg__body">
+                    <div class="yl-sg__icon"><i class="fas fa-plane-departure" aria-hidden="true"></i></div>
+                    <h3 class="yl-sg__name" data-i18n="service6_name">Travel &amp; Business Support</h3>
+                    <p class="yl-sg__desc" data-i18n="service6_desc">Visiting China to buy? We handle everything — airport pickup, hotels, factory tours, Chinese–English–Swahili interpretation, and medical tourism arrangements.</p>
+                    <div class="yl-sg__chips">
+                        <span data-i18n="service6_chip1">Airport Pickup</span>
+                        <span data-i18n="service6_chip2">Factory Visits</span>
+                        <span data-i18n="service6_chip3">Swahili Interpreter</span>
+                        <span data-i18n="service6_chip4">Medical Tourism</span>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /yl-sg -->
+
+        <!-- Mobile scroll progress dots (hidden on desktop) -->
+        <div class="yl-sg-dots" id="ylSgDots" aria-hidden="true">
+            <span class="yl-sg-dot is-active"></span>
+            <span class="yl-sg-dot"></span>
+            <span class="yl-sg-dot"></span>
+            <span class="yl-sg-dot"></span>
+            <span class="yl-sg-dot"></span>
+            <span class="yl-sg-dot"></span>
+        </div>
+
+        <!-- ── Bottom CTA strip ── -->
+        <div class="yl-services__cta" data-aos="fade-up">
+            <div class="yl-services__cta-inner">
+                <div class="yl-services__cta-text">
+                    <strong data-i18n="services_cta_title">Need something not listed?</strong>
+                    <span data-i18n="services_cta_text">Tell us what you want from China — we will find it, price it, and ship it.</span>
+                </div>
+                <a href="#contact" class="yl-btn yl-btn--primary">
+                    <span data-i18n="services_cta_button">Talk to Us</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            </div>
+        </div>
+
+    </div><!-- /container -->
+</section>
+
+
+<!-- ============================================================
+     SERVICES CSS
+     ============================================================ -->
+<style>
+
+/* ── Background images ── */
+.yl-sg__bg--sourcing   { background-image: url("{% static 'core/images/proc_y.png' %}"); }
+.yl-sg__bg--inspection { background-image: url("{% static 'core/images/quality_check.png' %}"); }
+.yl-sg__bg--shipping   { background-image: url("{% static 'core/images/shipping_y.png' %}"); }
+.yl-sg__bg--payments   { background-image: url("{% static 'core/images/pay_y.png' %}"); }
+.yl-sg__bg--warehouse  { background-image: url("{% static 'core/images/ware_y.png' %}"); }
+.yl-sg__bg--travel     { background-image: url("{% static 'core/images/travel_y.png' %}"); }
+
+/* ── Section shell ── */
+.yl-services {
+    padding: 100px 0 80px;
+    background: #fefaf5;
+    position: relative;
+    overflow: hidden;
+}
+.yl-services::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 80% 10%, rgba(255,107,53,0.05) 0%, transparent 50%),
+        radial-gradient(circle at 10% 90%, rgba(255,107,53,0.04) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+/* ── Header ── */
+.yl-services__header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 5rem;
+}
+.yl-services__eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ff6b35;
+    margin-bottom: 1.25rem;
+}
+.yl-services__eyebrow-line {
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: #ff6b35;
+    opacity: 0.5;
+    flex-shrink: 0;
+}
+.yl-services__title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: #0d0f14;
+    margin-bottom: 1.1rem;
+    word-break: break-word;
+    hyphens: auto;
+}
+.yl-services__title em { font-style: normal; color: #ff6b35; }
+.yl-services__sub {
+    font-size: 1rem;
+    color: #5a6070;
+    line-height: 1.7;
+    margin: 0;
+    word-break: break-word;
+}
+
+/* ============================================================
+   DESKTOP GRID (992px+) — unchanged from original
+   ============================================================ */
+.yl-sg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1.5rem;
+}
+
+/* Card base */
+.yl-sg__card {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    cursor: default;
+    box-shadow:
+        0 2px 4px rgba(0,0,0,0.04),
+        0 8px 24px rgba(0,0,0,0.08);
+    transition:
+        transform 0.4s cubic-bezier(.22,.68,0,1.1),
+        box-shadow 0.4s ease;
+}
+.yl-sg__card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 4px 8px rgba(0,0,0,0.06),
+        0 20px 48px rgba(0,0,0,0.18);
+}
+
+/* Background image layer */
+.yl-sg__bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+    transition: transform 0.6s cubic-bezier(.22,.68,0,1.1), filter 0.4s ease;
+    filter: brightness(0.7) saturate(0.9);
+}
+.yl-sg__card:hover .yl-sg__bg {
+    transform: scale(1.06);
+    filter: brightness(0.5) saturate(1.1);
+}
+
+/* Gradient overlay */
+.yl-sg__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.82) 100%);
+    transition: background 0.4s ease;
+}
+.yl-sg__card:hover .yl-sg__overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.45) 35%, rgba(0,0,0,0.90) 100%);
+}
+
+/* Large typographic number */
+.yl-sg__num {
+    position: absolute;
+    top: -0.15em;
+    right: 0.25em;
+    z-index: 2;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(5rem, 8vw, 7.5rem);
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(255,255,255,0.07);
+    letter-spacing: -0.06em;
+    pointer-events: none;
+    transition: color 0.4s ease, transform 0.4s ease;
+    user-select: none;
+}
+.yl-sg__card:hover .yl-sg__num {
+    color: rgba(255,107,53,0.18);
+    transform: scale(1.04) translateY(-4px);
+}
+
+/* Card body */
+.yl-sg__body {
+    position: relative;
+    z-index: 3;
+    padding: 1.75rem 1.75rem 1.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+/* Icon */
+.yl-sg__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255,107,53,0.18);
+    border: 1px solid rgba(255,107,53,0.35);
+    margin-bottom: 0.2rem;
+    transition: background 0.3s ease, border-color 0.3s ease;
+    flex-shrink: 0;
+}
+.yl-sg__icon i { font-size: 1.1rem; color: #ff8c5a; transition: color 0.3s; }
+.yl-sg__card:hover .yl-sg__icon { background: rgba(255,107,53,0.28); border-color: rgba(255,107,53,0.6); }
+.yl-sg__card:hover .yl-sg__icon i { color: #ffb899; }
+
+/* Card title */
+.yl-sg__name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0;
+    word-break: break-word;
+    hyphens: auto;
+}
+
+/* Description — desktop: hover-reveal; tablet/mobile: always visible */
+.yl-sg__desc {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.78);
+    line-height: 1.65;
+    margin: 0;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+        max-height 0.45s cubic-bezier(.22,.68,0,1.1),
+        opacity 0.35s ease 0.05s;
+    word-break: break-word;
+}
+.yl-sg__card:hover .yl-sg__desc { max-height: 140px; opacity: 1; }
+
+/* Chips */
+.yl-sg__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.2rem;
+}
+.yl-sg__chips span {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 0.22rem 0.7rem;
+    border-radius: 100px;
+    backdrop-filter: blur(4px);
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+    word-break: keep-all;
+    white-space: nowrap;
+}
+.yl-sg__card:hover .yl-sg__chips span {
+    background: rgba(255,107,53,0.18);
+    border-color: rgba(255,107,53,0.4);
+    color: #ffb899;
+}
+
+/* Route tags */
+.yl-sg__routes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.3rem;
+}
+.yl-sg__route-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.2rem 0.65rem;
+    border-radius: 100px;
+    word-break: keep-all;
+    white-space: nowrap;
+}
+
+/* Payment chips */
+.yl-sg__payment-methods { margin-top: 0.2rem; }
+.yl-sg__pay-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.yl-sg__pay-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.67rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    backdrop-filter: blur(4px);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+.yl-sg__pay-chip i { font-size: 0.8rem; color: var(--pay-color, #fff); }
+
+/* CTA strip */
+.yl-services__cta { margin-top: 3rem; }
+.yl-services__cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    background: #0d0f14;
+    border-radius: 20px;
+    padding: 1.6rem 2rem;
+    border: 1px solid rgba(255,107,53,0.2);
+}
+.yl-services__cta-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+    min-width: 0;
+}
+.yl-services__cta-text strong {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    word-break: break-word;
+}
+.yl-services__cta-text span {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.5);
+    word-break: break-word;
+}
+
+/* Mobile scroll dots — hidden on desktop */
+.yl-sg-dots {
+    display: none;
+}
+
+
+/* ============================================================
+   TABLET (768–991px)
+   Masonry-style: cards 1 & 4 are featured (span 2 cols),
+   rest are standard 1-col. Description always visible.
+   ============================================================ */
+@media (max-width: 991px) {
+    .yl-services { padding: 80px 0 60px; }
+    .yl-services__header { margin-bottom: 3rem; }
+
+    .yl-sg {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: none;
+        gap: 1.1rem;
+    }
+
+    /* Cards 1 and 4 are featured — span full width */
+    .yl-sg__card:nth-child(1),
+    .yl-sg__card:nth-child(4) {
+        grid-column: span 2;
+        min-height: 320px;
+        flex-direction: row;      /* horizontal layout for featured cards */
+        align-items: flex-end;
+    }
+
+    /* Featured card body sits at bottom-left */
+    .yl-sg__card:nth-child(1) .yl-sg__body,
+    .yl-sg__card:nth-child(4) .yl-sg__body {
+        width: 100%;
+        padding: 1.5rem 2rem;
+        flex-direction: column;
+    }
+
+    /* Featured card: larger name */
+    .yl-sg__card:nth-child(1) .yl-sg__name,
+    .yl-sg__card:nth-child(4) .yl-sg__name {
+        font-size: 1.4rem;
+    }
+
+    /* Standard 1-col cards */
+    .yl-sg__card:not(:nth-child(1)):not(:nth-child(4)) {
+        min-height: 280px;
+    }
+
+    /* Description always visible on tablet */
+    .yl-sg__desc {
+        max-height: none !important;
+        opacity: 1 !important;
+        font-size: 0.84rem;
+        line-height: 1.55;
+    }
+
+    /* Number styling on tablet */
+    .yl-sg__num { font-size: clamp(4rem, 8vw, 5.5rem); }
+
+    /* Reduce hover transform on touch devices */
+    @media (hover: none) {
+        .yl-sg__card:hover { transform: none; }
+        .yl-sg__card:hover .yl-sg__bg { transform: none; }
+    }
+}
+
+/* Between tablet breakpoints — avoid chip overflow */
+@media (max-width: 991px) and (min-width: 768px) {
+    .yl-sg__chips span { font-size: 0.65rem; padding: 0.2rem 0.6rem; }
+    .yl-sg__pay-chip { font-size: 0.63rem; padding: 0.2rem 0.55rem; }
+    .yl-sg__route-tag { font-size: 0.65rem; padding: 0.18rem 0.55rem; }
+}
+
+
+/* ============================================================
+   MOBILE (below 768px)
+   Transform into a HORIZONTAL SCROLL CARD STRIP
+   — unique layout, not just a shrunk desktop
+   ============================================================ */
+@media (max-width: 767px) {
+    .yl-services { padding: 60px 0 50px; overflow: visible; }
+    .yl-services__header { margin-bottom: 2.25rem; }
+    .yl-services__sub { font-size: 0.9rem; line-height: 1.6; }
+
+    /* ── Grid → horizontal scroll container ── */
+    .yl-sg {
+        display: flex;
+        flex-direction: row;
+        grid-template-columns: none;
+        grid-template-rows: none;
+        gap: 0;
+        overflow-x: auto;
+        overflow-y: visible;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        padding: 0.5rem 1rem 1.25rem;
+        margin: 0 -1rem;          /* bleed to screen edges */
+        /* Hide scrollbar visually but keep functionality */
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        gap: 0;
+    }
+    .yl-sg::-webkit-scrollbar { display: none; }
+
+    /* ── Each card: portrait tile, snap ── */
+    .yl-sg__card {
+        flex: 0 0 80vw;           /* show a peek of the next card */
+        max-width: 300px;
+        min-height: 0;
+        height: 380px;
+        border-radius: 20px;
+        margin-right: 0.85rem;
+        scroll-snap-align: start;
+        /* Remove grid spanning — all equal on mobile */
+        grid-column: span 1 !important;
+        flex-direction: column;
+        align-items: initial !important;
+        cursor: pointer;
+    }
+    .yl-sg__card:last-child { margin-right: 1rem; }
+
+    /* First card gets left edge padding */
+    .yl-sg__card:first-child { margin-left: 0; }
+
+    /* Hover lift disabled on mobile — use active state instead */
+    .yl-sg__card:hover { transform: none; box-shadow: 0 2px 4px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.08); }
+    .yl-sg__card:active { transform: scale(0.985); }
+    .yl-sg__card:hover .yl-sg__bg { transform: none; filter: brightness(0.7) saturate(0.9); }
+    .yl-sg__card:hover .yl-sg__overlay { background: linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.82) 100%); }
+
+    /* Card body */
+    .yl-sg__body {
+        padding: 1.25rem;
+        gap: 0.5rem;
+        width: auto !important;
+        flex-direction: column !important;
+    }
+
+    /* Icon — smaller */
+    .yl-sg__icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        margin-bottom: 0;
+    }
+    .yl-sg__icon i { font-size: 0.95rem; }
+
+    /* Name */
+    .yl-sg__name {
+        font-size: 1.05rem !important;
+        line-height: 1.25;
+    }
+
+    /* Description — always visible on mobile */
+    .yl-sg__desc {
+        max-height: none !important;
+        opacity: 1 !important;
+        font-size: 0.78rem;
+        line-height: 1.5;
+        color: rgba(255,255,255,0.72);
+    }
+    /* Show description on tapped card (handled by JS class toggle) */
+    .yl-sg__card.is-expanded .yl-sg__desc { opacity: 1; max-height: none; }
+
+    /* Chips — smaller, still wrap */
+    .yl-sg__chips span {
+        font-size: 0.6rem;
+        padding: 0.18rem 0.55rem;
+    }
+    .yl-sg__pay-chip { font-size: 0.6rem; padding: 0.18rem 0.5rem; }
+    .yl-sg__route-tag { font-size: 0.62rem; padding: 0.16rem 0.5rem; }
+
+    /* Number — decorative, smaller */
+    .yl-sg__num { font-size: 4rem; right: 0.15em; }
+
+    /* ── Scroll progress dots ── */
+    .yl-sg-dots {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        margin-top: 0.85rem;
+        margin-bottom: 0.25rem;
+    }
+    .yl-sg-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(0,0,0,0.15);
+        transition: background 0.25s, transform 0.25s, width 0.25s;
+        flex-shrink: 0;
+    }
+    .yl-sg-dot.is-active {
+        background: #ff6b35;
+        width: 18px;
+        border-radius: 3px;
+    }
+
+    /* CTA strip — stacks vertically */
+    .yl-services__cta { margin-top: 1.5rem; }
+    .yl-services__cta-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.25rem;
+        border-radius: 16px;
+        gap: 1rem;
+    }
+    .yl-services__cta-inner .yl-btn {
+        width: 100%;
+        justify-content: center;
+        border-radius: 12px;
+    }
+    .yl-services__cta-text strong { font-size: 0.95rem; }
+    .yl-services__cta-text span { font-size: 0.82rem; }
+}
+
+/* Very small phones */
+@media (max-width: 400px) {
+    .yl-sg__card {
+        flex: 0 0 88vw;
+        max-width: none;
+        height: 340px;
+    }
+    .yl-sg__name { font-size: 0.98rem !important; }
+    .yl-sg__desc { font-size: 0.75rem; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .yl-sg__card,
+    .yl-sg__bg,
+    .yl-sg__desc,
+    .yl-sg__num { transition: none !important; }
+}
+</style>
+
+
+<!-- ============================================================
+     SERVICES JS
+     Mobile: track scroll position → update progress dots
+     ============================================================ -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    /* ── Mobile scroll → update progress dots ── */
+    var grid  = document.getElementById('ylServiceGrid');
+    var dots  = document.querySelectorAll('.yl-sg-dot');
+    var cards = grid ? Array.from(grid.querySelectorAll('.yl-sg__card')) : [];
+
+    if (!grid || !dots.length || !cards.length) return;
+
+    function isMobile() { return window.innerWidth <= 767; }
+
+    function updateDots() {
+        if (!isMobile()) return;
+        var scrollLeft  = grid.scrollLeft;
+        var cardWidth   = cards[0] ? cards[0].offsetWidth + 14 : 1; /* width + margin */
+        var activeIndex = Math.round(scrollLeft / cardWidth);
+        activeIndex = Math.max(0, Math.min(activeIndex, cards.length - 1));
+        dots.forEach(function(d, i) {
+            d.classList.toggle('is-active', i === activeIndex);
+        });
+    }
+
+    grid.addEventListener('scroll', updateDots, { passive: true });
+    window.addEventListener('resize', updateDots, { passive: true });
+    updateDots();
+
+    /* Dot click → scroll to corresponding card */
+    dots.forEach(function(dot, i) {
+        dot.addEventListener('click', function() {
+            if (!isMobile() || !cards[i]) return;
+            var cardWidth = cards[0].offsetWidth + 14;
+            grid.scrollTo({ left: i * cardWidth, behavior: 'smooth' });
+        });
+    });
+
+    /* AOS refresh */
+    if (typeof AOS !== 'undefined') AOS.refresh();
+});
+</script>

@@ -1,0 +1,970 @@
+{% load static %}
+
+<!-- ============================================================
+     YOULAN TRADING — TRACK YOUR CARGO SECTION (translatable UI)
+     ============================================================ -->
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+<section id="track" class="yl-track">
+
+    <div class="container">
+        <div class="yl-track__header" data-aos="fade-up">
+            <div class="yl-track__eyebrow">
+                <span class="yl-track__eyebrow-line"></span>
+                <span data-i18n="track_eyebrow">Shipment Tracking</span>
+                <span class="yl-track__eyebrow-line"></span>
+            </div>
+            <h2 class="yl-track__title">
+                <span data-i18n="track_title_line1">Follow your cargo</span><br>
+                <em data-i18n="track_title_line2">every step of the way</em>
+            </h2>
+            <p class="yl-track__sub" data-i18n="track_sub">
+                Enter your Youlan tracking number to see your shipment's live position
+                from Yiwu, China to your door in Africa.
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="yl-track__panel" data-aos="fade-up" data-aos-delay="80">
+
+            <!-- LEFT — dark form + result -->
+            <div class="yl-track__left">
+
+                <form class="yl-track__form" id="ylTrackForm" novalidate>
+                    <label class="yl-track__form-label" for="ylTrackInput" data-i18n="track_form_label">Tracking number</label>
+                    <div class="yl-track__input-wrap" id="ylInputWrap">
+                        <svg class="yl-track__input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        <input
+                            type="text"
+                            id="ylTrackInput"
+                            class="yl-track__input"
+                            placeholder="e.g. YL-123456789 or YK-987654"
+                            autocomplete="off"
+                            spellcheck="false"
+                            aria-label="Enter tracking number"
+                            data-i18n-placeholder="track_input_placeholder"
+                        />
+                        <button type="submit" class="yl-track__submit" aria-label="Track shipment">
+                            <span class="yl-track__submit-text" data-i18n="track_submit">Track</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </button>
+                    </div>
+                    <div class="yl-track__hint">
+                        <span data-i18n="track_hint_label">Try:</span>
+                        <button type="button" class="yl-track__sample" data-val="YL-482917563">YL-482917563</button>
+                        <button type="button" class="yl-track__sample" data-val="YK-391847265">YK-391847265</button>
+                        <button type="button" class="yl-track__sample" data-val="YR-827364910">YR-827364910</button>
+                    </div>
+                </form>
+
+                <div class="yl-track__divider"></div>
+
+                <!-- Result card -->
+                <div class="yl-track__result" id="ylTrackResult" aria-live="polite" hidden>
+
+                    <!-- Mobile map thumbnail — sits inside the left panel on mobile only -->
+                    <div class="yl-track__mob-map-wrap">
+                        <div id="ylMapMob" class="yl-track__mob-map" aria-label="Shipment route (compact)"></div>
+                        <div class="yl-track__mob-map-idle" id="ylMapMobIdle" aria-hidden="true"></div>
+                    </div>
+
+                    <div class="yl-track__result-head">
+                        <div class="yl-track__result-badge">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span data-i18n="track_badge">Parcel Located</span>
+                        </div>
+                        <span class="yl-track__result-id" id="ylDisplayId"></span>
+                    </div>
+
+                    <!-- Stats: on mobile this uses a 2-column grid to handle long labels -->
+                    <div class="yl-track__result-stats">
+                        <div class="yl-track__result-stat">
+                            <span class="yl-track__stat-label" data-i18n="track_stat_stage">Current stage</span>
+                            <span class="yl-track__stat-val" id="ylCurrentStage"></span>
+                        </div>
+                        <div class="yl-track__result-stat-div"></div>
+                        <div class="yl-track__result-stat">
+                            <span class="yl-track__stat-label" data-i18n="track_stat_dest">Destination</span>
+                            <span class="yl-track__stat-val" id="ylDestCity"></span>
+                        </div>
+                        <div class="yl-track__result-stat-div"></div>
+                        <div class="yl-track__result-stat">
+                            <span class="yl-track__stat-label" data-i18n="track_stat_eta">ETA</span>
+                            <span class="yl-track__stat-val yl-track__stat-val--accent" id="ylEta"></span>
+                        </div>
+                    </div>
+
+                    <div class="yl-track__timeline" id="ylTimeline" role="list" aria-label="Shipment stages"></div>
+
+                </div>
+
+                <!-- Idle state -->
+                <div class="yl-track__idle" id="ylIdle">
+                    <div class="yl-track__idle-icon" aria-hidden="true">
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    </div>
+                    <p class="yl-track__idle-text" data-i18n="track_idle_text">Your shipment details will appear here after you enter a tracking number above.</p>
+                    <div class="yl-track__idle-chips">
+                        <span>🇺🇬 Uganda</span>
+                        <span>🇰🇪 Kenya</span>
+                        <span>🇷🇼 Rwanda</span>
+                        <span>🇹🇿 Tanzania</span>
+                        <span data-i18n="track_idle_all_africa">🌍 All Africa</span>
+                    </div>
+                </div>
+
+            </div><!-- /left -->
+
+            <!-- RIGHT — map (desktop/tablet only) -->
+            <div class="yl-track__right">
+                <div class="yl-track__map-wrap">
+                    <div id="ylMap" class="yl-track__map" aria-label="Shipment route map"></div>
+
+                    <div class="yl-track__map-legend" aria-hidden="true">
+                        <span>
+                            <span class="yl-track__legend-dot" style="background:#ff6b35;"></span>
+                            <span data-i18n="map_legend_origin">Yiwu (Origin)</span>
+                        </span>
+                        <span>
+                            <span class="yl-track__legend-dot" style="background:#22c55e;"></span>
+                            <span data-i18n="map_legend_dest">Destination</span>
+                        </span>
+                        <span>
+                            <span class="yl-track__legend-dot yl-track__legend-dot--pulse" style="background:#fbbf24;"></span>
+                            <span data-i18n="map_legend_cargo">Your cargo</span>
+                        </span>
+                    </div>
+
+                    <div class="yl-track__map-idle" id="ylMapIdle" aria-hidden="true">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <p data-i18n="track_map_idle">Enter a tracking number to<br>see the live route on the map</p>
+                    </div>
+                </div>
+
+                <div class="yl-track__map-cta">
+                    <div class="yl-track__map-cta-text">
+                        <strong data-i18n="track_cta_title">No tracking number yet?</strong>
+                        <span data-i18n="track_cta_text">Start a new order and we'll send you one within 24 hours.</span>
+                    </div>
+                    <a href="https://wa.me/8619941272750" target="_blank" rel="noopener" class="yl-btn yl-btn--wa yl-btn--sm">
+                        <svg width="14" height="14" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.737 5.469 2.027 7.774L0 32l8.489-2.001A15.929 15.929 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.773-1.849l-.485-.288-5.038 1.188 1.211-4.898-.317-.504A13.238 13.238 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.293-9.961c-.4-.2-2.366-1.167-2.733-1.3-.366-.133-.633-.2-.9.2-.266.4-1.033 1.3-1.266 1.567-.234.266-.467.3-.867.1-.4-.2-1.687-.622-3.213-1.981-1.187-1.059-1.988-2.367-2.221-2.767-.234-.4-.025-.616.175-.815.181-.18.4-.467.6-.7.2-.233.267-.4.4-.666.133-.267.067-.5-.033-.7-.1-.2-.9-2.167-1.233-2.967-.325-.78-.655-.674-.9-.686l-.767-.013c-.267 0-.7.1-1.067.5-.366.4-1.4 1.367-1.4 3.333s1.433 3.867 1.633 4.133c.2.267 2.82 4.307 6.833 6.034 4.013 1.726 4.013 1.15 4.733 1.077.72-.073 2.366-.967 2.7-1.9.333-.933.333-1.733.233-1.9-.1-.166-.366-.266-.766-.466z"/></svg>
+                        <span data-i18n="track_cta_button">WhatsApp Us</span>
+                    </a>
+                </div>
+
+            </div><!-- /right -->
+
+        </div><!-- /panel -->
+    </div><!-- /container -->
+
+</section>
+
+
+<!-- ============================================================
+     TRACK CSS
+     ============================================================ -->
+<style>
+
+/* ── Section shell ── */
+.yl-track {
+    padding: 100px 0 80px;
+    background: #fefaf5;
+    position: relative;
+    overflow: hidden;
+}
+.yl-track::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 95% 50%, rgba(255,107,53,0.05) 0%, transparent 55%),
+        radial-gradient(ellipse at 5% 80%,  rgba(255,107,53,0.04) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+/* ── Header ── */
+.yl-track__header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 3.5rem;
+}
+.yl-track__eyebrow {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0.75rem; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: #ff6b35; margin-bottom: 1.1rem;
+}
+.yl-track__eyebrow-line {
+    display: block; width: 32px; height: 1px;
+    background: #ff6b35; opacity: 0.5; flex-shrink: 0;
+}
+.yl-track__title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    font-weight: 800; line-height: 1.1;
+    letter-spacing: -0.03em; color: #0d0f14;
+    margin-bottom: 1rem;
+    word-break: break-word; hyphens: auto;
+}
+.yl-track__title em { font-style: normal; color: #ff6b35; }
+.yl-track__sub {
+    font-size: 0.98rem; color: #5a6070;
+    line-height: 1.7; margin: 0; word-break: break-word;
+}
+
+/* ── Desktop split panel ── */
+.yl-track__panel {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* ── LEFT dark card ── */
+.yl-track__left {
+    background: #0d0f14;
+    border-radius: 24px;
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    /* No fixed min-height — grows with content naturally */
+}
+
+/* Form label */
+.yl-track__form-label {
+    display: block;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0.6rem;
+    word-break: break-word;
+}
+
+/* Input wrap */
+.yl-track__input-wrap {
+    display: flex; align-items: center;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 0.2rem 0.2rem 0.2rem 1rem;
+    gap: 0.5rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.yl-track__input-wrap:focus-within {
+    border-color: rgba(255,107,53,0.6);
+    box-shadow: 0 0 0 3px rgba(255,107,53,0.12);
+}
+.yl-track__input-wrap.yl-shake { animation: ylShake 0.4s ease; }
+@keyframes ylShake {
+    0%,100% { transform: translateX(0); }
+    25%      { transform: translateX(-6px); }
+    75%      { transform: translateX(6px); }
+}
+.yl-track__input-icon { color: rgba(255,255,255,0.3); flex-shrink: 0; }
+.yl-track__input {
+    flex: 1; background: transparent; border: none; outline: none;
+    color: #ffffff; font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem; font-weight: 500; letter-spacing: 0.04em;
+    padding: 0.7rem 0; min-width: 0;
+}
+.yl-track__input::placeholder { color: rgba(255,255,255,0.22); }
+
+/* Submit button */
+.yl-track__submit {
+    display: flex; align-items: center; gap: 0.4rem;
+    background: #ff6b35; color: #ffffff;
+    border: none; border-radius: 10px;
+    padding: 0.65rem 1.2rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+}
+.yl-track__submit:hover {
+    background: #ff7d4d; transform: scale(1.04);
+    box-shadow: 0 4px 16px rgba(255,107,53,0.4);
+}
+
+/* Sample hint chips */
+.yl-track__hint {
+    display: flex; align-items: center; gap: 0.4rem;
+    margin-top: 0.75rem; font-size: 0.68rem;
+    color: rgba(255,255,255,0.25); flex-wrap: wrap;
+}
+.yl-track__sample {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.55);
+    padding: 0.18rem 0.65rem; border-radius: 100px;
+    font-size: 0.68rem; font-family: 'Outfit', monospace;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    letter-spacing: 0.03em;
+}
+.yl-track__sample:hover {
+    background: rgba(255,107,53,0.15);
+    border-color: rgba(255,107,53,0.4); color: #ffb899;
+}
+
+/* Divider */
+.yl-track__divider {
+    height: 1px; background: rgba(255,255,255,0.07);
+    margin: 1.5rem 0;
+}
+
+/* Idle state */
+.yl-track__idle {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; gap: 1rem;
+    padding: 2rem 0;       /* desktop: generous padding */
+}
+.yl-track__idle-icon { color: rgba(255,255,255,0.15); }
+.yl-track__idle-text {
+    font-size: 0.84rem; color: rgba(255,255,255,0.3);
+    line-height: 1.6; max-width: 280px; margin: 0;
+    word-break: break-word;
+}
+.yl-track__idle-chips {
+    display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center;
+}
+.yl-track__idle-chips span {
+    font-size: 0.68rem; font-weight: 600;
+    color: rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 0.22rem 0.65rem; border-radius: 100px;
+}
+
+/* ── Result area ── */
+.yl-track__result {
+    display: flex; flex-direction: column; gap: 1.1rem;
+    animation: ylFadeUp 0.4s cubic-bezier(.22,.68,0,1.1) forwards;
+}
+@keyframes ylFadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile map thumbnail — hidden on desktop, shown on mobile */
+.yl-track__mob-map-wrap { display: none; }
+
+/* Result head */
+.yl-track__result-head {
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+}
+.yl-track__result-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.3);
+    color: #86efac; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem; border-radius: 100px;
+    word-break: keep-all;
+}
+.yl-track__result-badge svg { color: #22c55e; }
+.yl-track__result-id {
+    font-family: 'Outfit', monospace;
+    font-size: 0.8rem; font-weight: 600;
+    color: rgba(255,255,255,0.45); letter-spacing: 0.06em;
+}
+
+/* Stats row */
+.yl-track__result-stats {
+    display: flex; align-items: stretch;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px; overflow: hidden;
+}
+.yl-track__result-stat {
+    flex: 1; display: flex; flex-direction: column;
+    gap: 0.25rem; padding: 0.85rem 0.9rem; min-width: 0;
+}
+.yl-track__result-stat-div {
+    width: 1px; background: rgba(255,255,255,0.07); flex-shrink: 0;
+}
+.yl-track__stat-label {
+    font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    word-break: break-word; hyphens: auto;
+    line-height: 1.3;
+}
+.yl-track__stat-val {
+    font-size: 0.82rem; font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.2; word-break: break-word;
+}
+.yl-track__stat-val--accent { color: #ff8c5a; }
+
+/* Timeline */
+.yl-track__timeline { display: flex; flex-direction: column; }
+.yl-tl-step {
+    display: flex; gap: 0.85rem;
+    align-items: flex-start; position: relative;
+}
+.yl-tl-spine {
+    display: flex; flex-direction: column;
+    align-items: center; flex-shrink: 0; width: 18px;
+}
+.yl-tl-dot {
+    width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.08);
+    transition: background 0.3s, border-color 0.3s; margin-top: 2px;
+}
+.yl-tl-dot--done   { background: #22c55e; border-color: #22c55e; }
+.yl-tl-dot--active {
+    background: #ff6b35; border-color: #ff6b35;
+    box-shadow: 0 0 0 4px rgba(255,107,53,0.2);
+    animation: ylPulseDot 2s ease-in-out infinite;
+}
+@keyframes ylPulseDot {
+    0%,100% { box-shadow: 0 0 0 3px rgba(255,107,53,0.25); }
+    50%      { box-shadow: 0 0 0 7px rgba(255,107,53,0.08); }
+}
+.yl-tl-line {
+    width: 1.5px; flex: 1; min-height: 22px;
+    background: rgba(255,255,255,0.08); margin: 3px 0;
+}
+.yl-tl-line--done { background: rgba(34,197,94,0.35); }
+.yl-tl-content { flex: 1; padding-bottom: 1rem; }
+.yl-tl-name {
+    font-size: 0.82rem; font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.3; font-family: 'Outfit', sans-serif;
+    word-break: break-word;
+}
+.yl-tl-name--done   { color: rgba(255,255,255,0.7); }
+.yl-tl-name--active { color: #ffffff; font-weight: 700; }
+.yl-tl-status {
+    font-size: 0.68rem; color: rgba(255,255,255,0.25); margin-top: 0.15rem;
+    word-break: break-word;
+}
+.yl-tl-status--done   { color: rgba(34,197,94,0.65); }
+.yl-tl-status--active { color: rgba(255,107,53,0.8); }
+
+/* ── RIGHT map (desktop) ── */
+.yl-track__right {
+    display: flex; flex-direction: column; gap: 1rem;
+}
+.yl-track__map-wrap {
+    position: relative; border-radius: 24px; overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04), 0 10px 32px rgba(0,0,0,0.08);
+    background: #e8e4dc;
+}
+.yl-track__map { height: 440px; width: 100%; display: block; }
+.yl-track__map-legend {
+    position: absolute; bottom: 14px; left: 14px;
+    background: rgba(13,15,20,0.82); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 100px;
+    padding: 0.45rem 1rem;
+    display: flex; align-items: center; gap: 1rem; z-index: 400;
+}
+.yl-track__map-legend span {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-size: 0.68rem; font-weight: 600;
+    color: rgba(255,255,255,0.75); white-space: nowrap;
+}
+.yl-track__legend-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    display: inline-block; flex-shrink: 0;
+}
+.yl-track__legend-dot--pulse { animation: ylLegendPulse 1.8s ease-in-out infinite; }
+@keyframes ylLegendPulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.6; transform: scale(1.4); }
+}
+.yl-track__map-idle {
+    position: absolute; inset: 0;
+    background: rgba(238,235,228,0.88); backdrop-filter: blur(3px);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.75rem; z-index: 500;
+    transition: opacity 0.4s ease;
+}
+.yl-track__map-idle.is-hidden { opacity: 0; pointer-events: none; }
+.yl-track__map-idle p {
+    font-size: 0.85rem; color: rgba(0,0,0,0.35);
+    text-align: center; line-height: 1.5; margin: 0;
+    word-break: break-word;
+}
+
+/* CTA strip */
+.yl-track__map-cta {
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 1rem;
+    background: #0d0f14; border-radius: 18px;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    flex-wrap: wrap;
+}
+.yl-track__map-cta-text {
+    display: flex; flex-direction: column; gap: 0.2rem; flex: 1; min-width: 0;
+}
+.yl-track__map-cta-text strong {
+    font-size: 0.9rem; font-weight: 700; color: #ffffff;
+    font-family: 'Outfit', sans-serif; word-break: break-word;
+}
+.yl-track__map-cta-text span {
+    font-size: 0.78rem; color: rgba(255,255,255,0.4); word-break: break-word;
+}
+
+/* Leaflet overrides */
+.yl-track__map .leaflet-tile { filter: saturate(0.85) brightness(0.98); }
+.yl-track__map .leaflet-control-attribution {
+    background: rgba(13,15,20,0.65) !important;
+    color: rgba(255,255,255,0.4) !important;
+    font-size: 9px !important; border-radius: 4px 0 0 0 !important;
+    padding: 2px 6px !important;
+}
+.yl-track__map .leaflet-control-attribution a { color: rgba(255,255,255,0.5) !important; }
+
+
+/* ============================================================
+   TABLET (768–1200px)
+   Keep left/right split, adjust map height
+   ============================================================ */
+@media (max-width: 1200px) {
+    .yl-track__panel { grid-template-columns: 380px 1fr; }
+}
+@media (max-width: 991px) {
+    .yl-track { padding: 80px 0 60px; }
+    .yl-track__header { margin-bottom: 2.5rem; }
+    /* Stack vertically on tablet */
+    .yl-track__panel { grid-template-columns: 1fr; gap: 1.25rem; }
+    .yl-track__map { height: 340px; }
+    .yl-track__map-cta { flex-wrap: nowrap; }
+    .yl-track__idle { padding: 1.25rem 0; }
+}
+
+/* ============================================================
+   MOBILE (below 768px)
+   Unique treatment:
+   - Single column, map moves INSIDE the result card as a
+     compact 180px thumbnail strip
+   - Desktop right column (map) is hidden
+   - Stats row becomes 2-col grid (handles long translations)
+   - Timeline condensed
+   - Sample chips wrap cleanly
+   ============================================================ */
+@media (max-width: 767px) {
+    .yl-track { padding: 60px 0 45px; }
+    .yl-track__header { margin-bottom: 2rem; }
+    .yl-track__sub { font-size: 0.88rem; line-height: 1.6; }
+    .yl-track__panel { gap: 1rem; }
+
+    /* Dark left panel: tighter padding, no round bottom if map shows */
+    .yl-track__left {
+        padding: 1.5rem;
+        border-radius: 20px;
+    }
+
+    /* Input area tweaks */
+    .yl-track__input { font-size: 0.88rem; }
+    .yl-track__submit {
+        padding: 0.6rem 1rem; font-size: 0.8rem; border-radius: 8px;
+    }
+    /* Sample chips: smaller, wrap freely */
+    .yl-track__hint { gap: 0.3rem; margin-top: 0.6rem; }
+    .yl-track__sample { font-size: 0.62rem; padding: 0.15rem 0.55rem; }
+
+    /* Divider tighter */
+    .yl-track__divider { margin: 1.1rem 0; }
+
+    /* Idle state: more compact */
+    .yl-track__idle { padding: 1rem 0; gap: 0.75rem; }
+    .yl-track__idle-icon svg { width: 36px; height: 36px; }
+    .yl-track__idle-text { font-size: 0.8rem; max-width: 100%; }
+
+    /* ── Mobile map thumbnail inside result ── */
+    .yl-track__mob-map-wrap {
+        display: block;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.08);
+        position: relative;
+        /* Map renders inside here */
+    }
+    .yl-track__mob-map {
+        height: 180px;
+        width: 100%;
+        display: block;
+        /* Same tile filter as desktop map */
+    }
+    .yl-track__mob-map .leaflet-tile { filter: saturate(0.85) brightness(0.98); }
+    .yl-track__mob-map-idle {
+        position: absolute; inset: 0; display: none;
+        /* Hidden — desktop idle overlay is in .yl-track__map-idle */
+    }
+
+    /* Hide the desktop right column entirely on mobile */
+    .yl-track__right { display: none; }
+
+    /* Stats row → 2×2 grid for long translated labels */
+    .yl-track__result-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-radius: 12px;
+        gap: 0;
+    }
+    /* Hide vertical dividers — grid handles spacing */
+    .yl-track__result-stat-div { display: none; }
+    .yl-track__result-stat {
+        padding: 0.75rem; border: none;
+        border-right: 1px solid rgba(255,255,255,0.07);
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    /* Remove right border on 2nd column */
+    .yl-track__result-stat:nth-child(4),
+    .yl-track__result-stat:nth-child(6) {
+        border-right: none;
+    }
+    /* Remove bottom border on last row */
+    .yl-track__result-stat:nth-child(5),
+    .yl-track__result-stat:nth-child(6) {
+        border-bottom: none;
+    }
+    /* Only 3 stats — adjust */
+    .yl-track__result-stat:last-child {
+        grid-column: span 2;
+        border-right: none; border-bottom: none;
+        border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .yl-track__stat-label { font-size: 0.58rem; letter-spacing: 0.06em; }
+    .yl-track__stat-val   { font-size: 0.78rem; }
+
+    /* Timeline: tighter */
+    .yl-tl-content { padding-bottom: 0.75rem; }
+    .yl-tl-name   { font-size: 0.78rem; }
+    .yl-tl-status { font-size: 0.64rem; }
+    .yl-tl-dot    { width: 12px; height: 12px; }
+    .yl-tl-spine  { width: 16px; }
+
+    /* Result head */
+    .yl-track__result-head { gap: 0.5rem; }
+    .yl-track__result-badge { font-size: 0.65rem; padding: 0.25rem 0.7rem; }
+    .yl-track__result-id { font-size: 0.72rem; }
+}
+
+/* Very small phones */
+@media (max-width: 400px) {
+    .yl-track__left { padding: 1.25rem; }
+    .yl-track__input { font-size: 0.82rem; padding: 0.6rem 0; }
+    .yl-track__submit { padding: 0.55rem 0.85rem; font-size: 0.76rem; }
+    .yl-track__mob-map { height: 150px; }
+    /* On very small screens, stack stats to full rows */
+    .yl-track__result-stats { grid-template-columns: 1fr; }
+    .yl-track__result-stat {
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .yl-track__result-stat:last-child {
+        grid-column: span 1;
+        border-bottom: none;
+        border-top: none;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .yl-tl-dot--active,
+    .yl-track__legend-dot--pulse { animation: none !important; }
+}
+</style>
+
+
+<!-- ============================================================
+     LEAFLET JS + TRACK JS
+     ============================================================ -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN/WLcE=" crossorigin="" defer></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    /* ── Translation helper for dynamic status words ── */
+    var i18nStatus = {
+        en: { completed: "Completed", inProgress: "In progress", pending: "Pending" },
+        zh: { completed: "已完成", inProgress: "进行中", pending: "待处理" },
+        sw: { completed: "Imekamilika", inProgress: "Inaendelea", pending: "Inasubiri" }
+    };
+    function getCurrentLang() {
+        var lang = localStorage.getItem('youlan_lang') || 'en';
+        return ['en','zh','sw'].indexOf(lang) !== -1 ? lang : 'en';
+    }
+    function t(key) {
+        var lang = getCurrentLang();
+        return (i18nStatus[lang] && i18nStatus[lang][key]) ? i18nStatus[lang][key] : i18nStatus.en[key];
+    }
+
+    /* ── Route data (unchanged) ── */
+    var ORIGIN = { lat: 29.3157, lng: 120.0764 };
+    var ROUTES = {
+        'YL': {
+            name: 'Mombasa, Kenya', city: 'Mombasa', flag: '🇰🇪',
+            lat: -4.0435, lng: 39.6682, eta: '5–7 days',
+            stages: [
+                { name: 'Yiwu Warehouse, China',    desc: 'Goods collected & packed' },
+                { name: 'Ningbo / Shanghai Port',    desc: 'Export customs cleared' },
+                { name: 'Indian Ocean transit',      desc: 'Vessel en route' },
+                { name: 'Mombasa Port, Kenya',       desc: 'Import clearance in progress' },
+                { name: 'Out for delivery',          desc: 'Final mile to recipient' }
+            ]
+        },
+        'YK': {
+            name: 'Kampala, Uganda', city: 'Kampala', flag: '🇺🇬',
+            lat: 0.3136, lng: 32.5811, eta: '8–10 days',
+            stages: [
+                { name: 'Yiwu Warehouse, China',    desc: 'Goods collected & packed' },
+                { name: 'Guangzhou Port',            desc: 'Export customs cleared' },
+                { name: 'Red Sea / Suez transit',    desc: 'Vessel en route' },
+                { name: 'Mombasa Port → Kampala',   desc: 'Cross-border transit' },
+                { name: 'Kampala Distribution Hub', desc: 'Ready for last-mile delivery' }
+            ]
+        },
+        'YR': {
+            name: 'Kigali, Rwanda', city: 'Kigali', flag: '🇷🇼',
+            lat: -1.9441, lng: 30.0619, eta: '9–11 days',
+            stages: [
+                { name: 'Yiwu Warehouse, China',     desc: 'Goods collected & packed' },
+                { name: 'Ningbo Port',               desc: 'Export customs cleared' },
+                { name: 'East African coast arrival',desc: 'Vessel at port' },
+                { name: 'Dar es Salaam → Rusumo',   desc: 'Overland transit' },
+                { name: 'Kigali Warehouse, Rwanda',  desc: 'Customs cleared, out for delivery' }
+            ]
+        },
+        'YT': {
+            name: 'Dar es Salaam, Tanzania', city: 'Dar es Salaam', flag: '🇹🇿',
+            lat: -6.7924, lng: 39.2083, eta: '7–9 days',
+            stages: [
+                { name: 'Yiwu Warehouse, China',        desc: 'Goods collected & packed' },
+                { name: 'Shanghai Port',                desc: 'Export customs cleared' },
+                { name: 'Indian Ocean transit',         desc: 'Vessel en route via Djibouti' },
+                { name: 'Dar es Salaam Port, Tanzania', desc: 'Import clearance in progress' },
+                { name: 'Local delivery',               desc: 'Out for delivery' }
+            ]
+        }
+    };
+    var DEFAULT_ROUTE = ROUTES['YL'];
+
+    /* ── DOM refs ── */
+    var form      = document.getElementById('ylTrackForm');
+    var input     = document.getElementById('ylTrackInput');
+    var inputWrap = document.getElementById('ylInputWrap');
+    var resultEl  = document.getElementById('ylTrackResult');
+    var idleEl    = document.getElementById('ylIdle');
+    var displayId = document.getElementById('ylDisplayId');
+    var stageEl   = document.getElementById('ylCurrentStage');
+    var destEl    = document.getElementById('ylDestCity');
+    var etaEl     = document.getElementById('ylEta');
+    var timelineEl = document.getElementById('ylTimeline');
+    var mapIdleEl  = document.getElementById('ylMapIdle');
+
+    /* ── Map state ── */
+    var desktopMap = null;     /* Leaflet instance for desktop right panel */
+    var mobileMap  = null;     /* Leaflet instance for mobile thumbnail */
+    var deskRouteLine  = null; var deskParcelMkr = null;
+    var mobRouteLine   = null; var mobParcelMkr  = null;
+
+    /* Add CSS for parcel pulse (once) */
+    function addPulseCSS() {
+        if (document.getElementById('ylMapPulseStyle')) return;
+        var s = document.createElement('style'); s.id = 'ylMapPulseStyle';
+        s.textContent = '@keyframes ylMapPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(2.2);opacity:0}}';
+        document.head.appendChild(s);
+    }
+
+    function isMobile() { return window.innerWidth <= 767; }
+
+    /* ── Build a Leaflet marker icon ── */
+    function makeIcon(color, innerSvg, size, anchor) {
+        return L.divIcon({
+            html: '<div style="width:' + size + 'px;height:' + size + 'px;background:' + color + ';border-radius:50%;border:' + Math.ceil(size/12) + 'px solid #fff;box-shadow:0 3px 12px ' + color + '80;display:flex;align-items:center;justify-content:center;">' + innerSvg + '</div>',
+            iconSize: [size, size],
+            iconAnchor: anchor || [size/2, size/2],
+            className: ''
+        });
+    }
+    var warehouseSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>';
+    var destSvg      = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="#fff"/></svg>';
+    var cargoSvg     = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M5 8h14M5 8a2 2 0 1 0 0-4h14a2 2 0 1 0 0 4M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/></svg>';
+
+    /* ── Initialise a Leaflet map instance ── */
+    function buildMap(containerId, zoom) {
+        var m = L.map(containerId, { zoomControl: false, scrollWheelZoom: false }).setView([5, 60], zoom || 3);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OSM</a> &copy; <a href="https://carto.com/attributions" target="_blank">CARTO</a>',
+            subdomains: 'abcd', maxZoom: 19
+        }).addTo(m);
+        L.control.zoom({ position: 'topright' }).addTo(m);
+        L.marker([ORIGIN.lat, ORIGIN.lng], { icon: makeIcon('#ff6b35', warehouseSvg, 30) })
+         .addTo(m).bindPopup('<strong>📦 Yiwu, China</strong><br>World\'s largest wholesale market');
+        return m;
+    }
+
+    function initDesktopMap() {
+        if (typeof L === 'undefined') return;
+        if (!desktopMap) desktopMap = buildMap('ylMap', 3);
+    }
+    function initMobileMap() {
+        if (typeof L === 'undefined') return;
+        if (!mobileMap) mobileMap = buildMap('ylMapMob', 2);
+    }
+
+    /* ── Render route on a map instance ── */
+    function renderRouteOnMap(mapInst, route, progress, prevLine, prevMkr, size) {
+        if (!mapInst) return { line: null, mkr: null };
+        if (prevLine) mapInst.removeLayer(prevLine);
+        if (prevMkr)  mapInst.removeLayer(prevMkr);
+        L.marker([route.lat, route.lng], { icon: makeIcon('#22c55e', destSvg, size || 30, [15, 30]) })
+         .addTo(mapInst).bindPopup('<strong>' + route.flag + ' ' + route.name + '</strong><br>ETA: ' + route.eta);
+        var line = L.polyline([[ORIGIN.lat, ORIGIN.lng], [route.lat, route.lng]], { color: '#ff6b35', weight: 2.5, opacity: 0.55, dashArray: '8 12' }).addTo(mapInst);
+        var curLat = ORIGIN.lat + (route.lat - ORIGIN.lat) * progress;
+        var curLng = ORIGIN.lng + (route.lng - ORIGIN.lng) * progress;
+        /* Parcel with pulsing ring */
+        var pSize = size || 32;
+        var parcelHtml = '<div style="position:relative;width:' + pSize + 'px;height:' + pSize + 'px;">' +
+            '<div style="position:absolute;inset:0;border-radius:50%;background:rgba(251,191,36,0.25);animation:ylMapPulse 1.6s ease-in-out infinite;"></div>' +
+            '<div style="position:absolute;inset:4px;background:#fbbf24;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(251,191,36,0.6);display:flex;align-items:center;justify-content:center;">' + cargoSvg + '</div></div>';
+        var parcelIcon = L.divIcon({ html: parcelHtml, iconSize: [pSize, pSize], iconAnchor: [pSize/2, pSize/2], className: '' });
+        var mkr = L.marker([curLat, curLng], { icon: parcelIcon }).addTo(mapInst).bindPopup('<strong>🚢 Your cargo</strong><br>Currently in transit');
+        mapInst.fitBounds([[ORIGIN.lat, ORIGIN.lng], [route.lat, route.lng]], { padding: [40, 40] });
+        return { line: line, mkr: mkr };
+    }
+
+    /* ── Wait for Leaflet ── */
+    function waitForLeaflet(cb) {
+        if (typeof L !== 'undefined') { cb(); return; }
+        var ti = setInterval(function() { if (typeof L !== 'undefined') { clearInterval(ti); cb(); } }, 80);
+    }
+
+    /* ── Initialise maps on load ── */
+    waitForLeaflet(function() {
+        addPulseCSS();
+        initDesktopMap();
+        /* Mobile map initialised only when result is shown */
+    });
+
+    /* ── Render timeline ── */
+    function renderTimeline(stages, activeIdx) {
+        timelineEl.innerHTML = '';
+        stages.forEach(function(stage, i) {
+            var isDone   = i < activeIdx;
+            var isActive = i === activeIdx;
+            var statusText = isDone ? t('completed') : (isActive ? t('inProgress') : t('pending'));
+            var dotCls  = 'yl-tl-dot' + (isDone ? ' yl-tl-dot--done' : isActive ? ' yl-tl-dot--active' : '');
+            var nameCls = 'yl-tl-name' + (isDone ? ' yl-tl-name--done' : isActive ? ' yl-tl-name--active' : '');
+            var stCls   = 'yl-tl-status' + (isDone ? ' yl-tl-status--done' : isActive ? ' yl-tl-status--active' : '');
+            var lineHtml = i < stages.length - 1 ? '<div class="yl-tl-line' + (isDone ? ' yl-tl-line--done' : '') + '"></div>' : '';
+            var el = document.createElement('div');
+            el.className = 'yl-tl-step';
+            el.innerHTML =
+                '<div class="yl-tl-spine"><div class="' + dotCls + '"></div>' + lineHtml + '</div>' +
+                '<div class="yl-tl-content"><div class="' + nameCls + '">' + stage.name + '</div>' +
+                '<div class="' + stCls + '">' + statusText + ' — ' + stage.desc + '</div></div>';
+            timelineEl.appendChild(el);
+        });
+    }
+
+    /* ── Route helpers ── */
+    function getRoute(num) {
+        var u = num.toUpperCase().replace(/\s/g, '');
+        for (var p in ROUTES) if (u.startsWith(p + '-') || u.startsWith(p)) return ROUTES[p];
+        return DEFAULT_ROUTE;
+    }
+    function getProgress(num) {
+        var d = parseInt(num.replace(/\D/g, '').slice(-1), 10) || 0;
+        return d / 9;
+    }
+
+    /* ── Main track function ── */
+    function doTrack(trackNum) {
+        if (!trackNum) {
+            inputWrap.classList.add('yl-shake');
+            setTimeout(function() { inputWrap.classList.remove('yl-shake'); }, 500);
+            input.focus(); return;
+        }
+        var route    = getRoute(trackNum);
+        var progress = getProgress(trackNum);
+        var stageIdx = Math.min(Math.round(progress * (route.stages.length - 1)), route.stages.length - 1);
+
+        displayId.textContent = trackNum.toUpperCase();
+        stageEl.textContent   = route.stages[stageIdx].name;
+        destEl.textContent    = route.flag + ' ' + route.city;
+        etaEl.textContent     = route.eta;
+
+        renderTimeline(route.stages, stageIdx);
+
+        /* Show result, hide idle */
+        idleEl.style.display = 'none';
+        resultEl.hidden = false;
+        resultEl.style.animation = 'none';
+        void resultEl.offsetWidth;
+        resultEl.style.animation = '';
+
+        /* Render on appropriate map */
+        waitForLeaflet(function() {
+            addPulseCSS();
+            if (isMobile()) {
+                /* Mobile: render inside the thumbnail */
+                initMobileMap();
+                var r = renderRouteOnMap(mobileMap, route, progress, mobRouteLine, mobParcelMkr, 24);
+                mobRouteLine = r.line; mobParcelMkr = r.mkr;
+            } else {
+                /* Desktop: render in right panel */
+                initDesktopMap();
+                if (mapIdleEl) mapIdleEl.classList.add('is-hidden');
+                var r2 = renderRouteOnMap(desktopMap, route, progress, deskRouteLine, deskParcelMkr, 34);
+                deskRouteLine = r2.line; deskParcelMkr = r2.mkr;
+            }
+        });
+
+        /* Scroll result into view on mobile */
+        if (isMobile()) {
+            setTimeout(function() {
+                resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+    }
+
+    /* ── Events ── */
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        doTrack(input.value.trim());
+    });
+    document.querySelectorAll('.yl-track__sample').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            input.value = btn.dataset.val;
+            doTrack(btn.dataset.val);
+        });
+    });
+
+    /* Re-render timeline when language changes */
+    window.addEventListener('languageChanged', function() {
+        if (resultEl && !resultEl.hidden && displayId && displayId.textContent) {
+            var cid = displayId.textContent;
+            var route = getRoute(cid);
+            var progress = getProgress(cid);
+            var stageIdx = Math.min(Math.round(progress * (route.stages.length - 1)), route.stages.length - 1);
+            renderTimeline(route.stages, stageIdx);
+        }
+    });
+
+    /* Resize: invalidate maps when layout changes */
+    var resizeTimer;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+            if (desktopMap) desktopMap.invalidateSize();
+            if (mobileMap)  mobileMap.invalidateSize();
+        }, 200);
+    }, { passive: true });
+});
+</script>

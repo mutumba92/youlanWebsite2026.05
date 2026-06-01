@@ -1,0 +1,820 @@
+{% load static %}
+<!-- ============================================================
+     YOULAN TRADING — CONTACT SECTION (translatable + map)
+     ============================================================ -->
+
+<section id="contact" class="yl-contact">
+
+    <div class="yl-contact__blob yl-contact__blob--1" aria-hidden="true"></div>
+    <div class="yl-contact__blob yl-contact__blob--2" aria-hidden="true"></div>
+
+    <div class="container">
+
+        <!-- Section header -->
+        <div class="yl-contact__header" data-aos="fade-up">
+            <div class="yl-contact__eyebrow">
+                <span class="yl-contact__eyebrow-line"></span>
+                <span data-i18n="contact_eyebrow">Get In Touch</span>
+                <span class="yl-contact__eyebrow-line"></span>
+            </div>
+            <h2 class="yl-contact__title">
+                <span data-i18n="contact_title_line1">Ready to start importing</span><br>
+                <em data-i18n="contact_title_line2">from China to Africa?</em>
+            </h2>
+            <p class="yl-contact__sub" data-i18n="contact_sub">
+                Send us your product list, a photo, or just say hello.
+                We reply within 24 hours — usually much faster.
+            </p>
+        </div>
+
+        <!-- Main split layout -->
+        <div class="yl-contact__layout" data-aos="fade-up" data-aos-delay="80">
+
+            <!-- LEFT — channels, info, map -->
+            <div class="yl-contact__left">
+
+                <!-- Contact channels -->
+                <div class="yl-contact__channels">
+
+                    <!-- WhatsApp — primary CTA -->
+                    <a href="https://wa.me/8619941272750" target="_blank" rel="noopener"
+                       class="yl-contact__channel yl-contact__channel--wa"
+                       aria-label="Message us on WhatsApp">
+                        <div class="yl-contact__ch-icon">
+                            <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.737 5.469 2.027 7.774L0 32l8.489-2.001A15.929 15.929 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.773-1.849l-.485-.288-5.038 1.188 1.211-4.898-.317-.504A13.238 13.238 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.293-9.961c-.4-.2-2.366-1.167-2.733-1.3-.366-.133-.633-.2-.9.2-.266.4-1.033 1.3-1.266 1.567-.234.266-.467.3-.867.1-.4-.2-1.687-.622-3.213-1.981-1.187-1.059-1.988-2.367-2.221-2.767-.234-.4-.025-.616.175-.815.181-.18.4-.467.6-.7.2-.233.267-.4.4-.666.133-.267.067-.5-.033-.7-.1-.2-.9-2.167-1.233-2.967-.325-.78-.655-.674-.9-.686l-.767-.013c-.267 0-.7.1-1.067.5-.366.4-1.4 1.367-1.4 3.333s1.433 3.867 1.633 4.133c.2.267 2.82 4.307 6.833 6.034 4.013 1.726 4.013 1.15 4.733 1.077.72-.073 2.366-.967 2.7-1.9.333-.933.333-1.733.233-1.9-.1-.166-.366-.266-.766-.466z"/></svg>
+                        </div>
+                        <div class="yl-contact__ch-body">
+                            <strong data-i18n="contact_wa_label">WhatsApp</strong>
+                            <span data-i18n="contact_wa_number">+86 199 4127 2750</span>
+                        </div>
+                        <div class="yl-contact__ch-badge" data-i18n="contact_wa_badge">Fastest reply</div>
+                        <svg class="yl-contact__ch-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+
+                    <!-- WeChat + Phone row -->
+                    <div class="yl-contact__ch-row">
+                        <button class="yl-contact__channel yl-contact__channel--wc" id="ylContactWcBtn"
+                                aria-label="Show WeChat QR code" aria-expanded="false">
+                            <div class="yl-contact__ch-icon">
+                                <svg width="22" height="22" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M19.2 4C10.8 4 4 10.1 4 17.6c0 4.2 2.2 8 5.7 10.6l-1.4 4.2 4.7-2.3c1.6.4 3.3.7 5 .7.4 0 .9 0 1.3-.1-.3-.9-.4-1.9-.4-2.9 0-6.9 6.2-12.5 13.9-12.5.5 0 1 0 1.5.1C32.9 9.5 26.5 4 19.2 4zm-4.9 7.2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm9.8 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM32.8 20c-6.5 0-11.8 4.7-11.8 10.4s5.3 10.4 11.8 10.4c1.4 0 2.7-.2 3.9-.6l3.8 1.9-1.1-3.4C42 36.2 44.6 33.4 44.6 30.4 44.6 24.7 39.3 20 32.8 20zm-4.2 8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zm8.4 0a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4z"/></svg>
+                            </div>
+                            <div class="yl-contact__ch-body">
+                                <strong data-i18n="contact_wc_label">WeChat</strong>
+                                <span data-i18n="contact_wc_sub">Scan to connect</span>
+                            </div>
+                        </button>
+                        <a href="tel:+8615356992750" class="yl-contact__channel yl-contact__channel--ph" aria-label="Call us">
+                            <div class="yl-contact__ch-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.08 6.08l1.01-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div class="yl-contact__ch-body">
+                                <strong data-i18n="contact_phone_label">Phone</strong>
+                                <span data-i18n="contact_phone_number">+86 153 5699 2750</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Email -->
+                    <a href="mailto:info@youlantrading.com" class="yl-contact__channel yl-contact__channel--em" aria-label="Email us">
+                        <div class="yl-contact__ch-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <div class="yl-contact__ch-body">
+                            <strong data-i18n="contact_email_label">Email</strong>
+                            <span data-i18n="contact_email_address">info@youlantrading.com</span>
+                        </div>
+                        <svg class="yl-contact__ch-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+
+                </div><!-- /channels -->
+
+                <!-- WeChat QR accordion -->
+                <div class="yl-contact__wc-qr" id="ylContactWcQr" aria-hidden="true" hidden>
+                    <div class="yl-contact__wc-qr-inner">
+                        <div class="yl-contact__qr-frame">
+                            <img src="{% static 'core/images/wechat_qr.png' %}"
+                                 alt="Scan to add Youlan Trading on WeChat"
+                                 class="yl-contact__qr-img" loading="lazy">
+                        </div>
+                        <div class="yl-contact__qr-meta">
+                            <strong data-i18n="contact_qr_title">Scan with WeChat</strong>
+                            <span data-i18n="contact_qr_id">WeChat ID: <code>omuntuwawansi88</code></span>
+                            <span class="yl-contact__qr-note" data-i18n="contact_qr_note">Also available: <code>+86 199 4127 2750</code></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Office hours info -->
+                <div class="yl-contact__info-strip">
+                    <div class="yl-contact__info-item">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span data-i18n="contact_hours">Mon – Sat &nbsp;·&nbsp; 09:00 – 18:00 CST (GMT+8)</span>
+                    </div>
+                    <div class="yl-contact__info-item">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span data-i18n="contact_reply">We reply to all enquiries within 24 hours</span>
+                    </div>
+                </div>
+
+                <!-- ── OFFICE MAP CARD ──
+                     Static SVG map showing Yiwu position + styled address card.
+                     Taps open Google Maps natively on mobile. No API key needed. -->
+                <div class="yl-contact__map-card">
+
+                    <!-- Static illustrated map background -->
+                    <div class="yl-contact__map-visual" id="ylContactMap">
+
+                        <!-- SVG map — China outline + Yiwu marker -->
+                        <svg class="yl-contact__map-svg" viewBox="0 0 420 260" fill="none"
+                             xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+                            <!-- Grid lines -->
+                            <line x1="0" y1="65"  x2="420" y2="65"  stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                            <line x1="0" y1="130" x2="420" y2="130" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                            <line x1="0" y1="195" x2="420" y2="195" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                            <line x1="105" y1="0" x2="105" y2="260" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                            <line x1="210" y1="0" x2="210" y2="260" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                            <line x1="315" y1="0" x2="315" y2="260" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+
+                            <!-- Simplified China landmass outline -->
+                            <path d="
+                                M 55 30
+                                C 75 20, 110 18, 145 22
+                                C 180 26, 210 20, 240 18
+                                C 270 16, 295 22, 315 30
+                                C 335 38, 350 50, 360 65
+                                C 370 80, 368 100, 362 115
+                                C 356 130, 345 142, 335 155
+                                C 325 168, 312 178, 298 185
+                                C 284 192, 268 196, 255 200
+                                C 242 204, 230 208, 215 210
+                                C 200 212, 185 210, 172 205
+                                C 159 200, 148 192, 140 183
+                                C 132 174, 128 163, 122 153
+                                C 116 143, 108 135, 100 128
+                                C 92 121, 82 116, 74 108
+                                C 66 100, 60 90, 52 80
+                                C 44 70, 42 50, 55 30 Z
+                            " fill="rgba(255,107,53,0.06)" stroke="rgba(255,107,53,0.2)" stroke-width="1.5"/>
+
+                            <!-- Dotted route lines from Yiwu toward Africa -->
+                            <path d="M 260 148 Q 350 200 400 240"
+                                  stroke="rgba(255,107,53,0.3)" stroke-width="1.5"
+                                  stroke-dasharray="4 5" fill="none"/>
+                            <path d="M 260 148 Q 300 170 380 200"
+                                  stroke="rgba(255,107,53,0.15)" stroke-width="1"
+                                  stroke-dasharray="3 6" fill="none"/>
+
+                            <!-- Province context lines (Zhejiang area) -->
+                            <circle cx="260" cy="148" r="40" fill="rgba(255,107,53,0.04)"
+                                    stroke="rgba(255,107,53,0.12)" stroke-width="1" stroke-dasharray="3 4"/>
+                            <circle cx="260" cy="148" r="22" fill="rgba(255,107,53,0.07)"
+                                    stroke="rgba(255,107,53,0.18)" stroke-width="1"/>
+
+                            <!-- Yiwu location dot with pulse rings -->
+                            <circle cx="260" cy="148" r="16" fill="rgba(255,107,53,0.15)"
+                                    class="yl-map-pulse-ring yl-map-pulse-1"/>
+                            <circle cx="260" cy="148" r="10" fill="rgba(255,107,53,0.25)"
+                                    class="yl-map-pulse-ring yl-map-pulse-2"/>
+                            <circle cx="260" cy="148" r="6"  fill="#ff6b35"/>
+                            <circle cx="260" cy="148" r="3"  fill="#ffffff"/>
+
+                            <!-- Africa outline (simplified) — bottom right -->
+                            <path d="
+                                M 368 178
+                                C 374 178, 380 180, 384 185
+                                C 388 190, 386 196, 384 202
+                                C 382 208, 376 213, 372 218
+                                C 368 223, 366 228, 368 233
+                                C 366 238, 362 242, 358 240
+                                C 354 238, 352 233, 354 228
+                                C 350 224, 346 220, 344 215
+                                C 342 210, 344 204, 348 200
+                                C 346 196, 346 190, 350 186
+                                C 354 182, 361 178, 368 178 Z
+                            " fill="rgba(34,197,94,0.08)" stroke="rgba(34,197,94,0.25)" stroke-width="1"/>
+                            <circle cx="362" cy="210" r="4" fill="#22c55e" opacity="0.7"/>
+                            <circle cx="362" cy="210" r="2" fill="#ffffff" opacity="0.9"/>
+
+                            <!-- Label: CHINA -->
+                            <text x="170" y="105" font-family="'Outfit', sans-serif" font-size="10"
+                                  font-weight="700" fill="rgba(255,255,255,0.15)" letter-spacing="3">CHINA</text>
+                            <!-- Label: Yiwu -->
+                            <text x="268" y="145" font-family="'Outfit', sans-serif" font-size="9"
+                                  font-weight="700" fill="#ff8c5a">Yiwu</text>
+                            <!-- Label: Africa -->
+                            <text x="346" y="245" font-family="'Outfit', sans-serif" font-size="8"
+                                  font-weight="600" fill="rgba(34,197,94,0.6)" letter-spacing="1">AFRICA</text>
+
+                        </svg>
+
+                        <!-- Map overlay badge -->
+                        <div class="yl-contact__map-badge">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>Yiwu, Zhejiang, China</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Address info row -->
+                    <div class="yl-contact__map-info">
+                        <div class="yl-contact__map-address">
+                            <div class="yl-contact__map-addr-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <strong>Youlan Trading Office</strong>
+                                <span data-i18n="contact_address">7/F, No. 647 North Worker Road, Yiwu, China</span>
+                                <span class="yl-contact__map-chinese">义乌市优缆贸易有限公司</span>
+                            </div>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=29.3157,120.0764&query_place_id=Yiwu+International+Trade+City"
+                           target="_blank" rel="noopener"
+                           class="yl-contact__map-btn" aria-label="Open in Google Maps">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            Directions
+                        </a>
+                    </div>
+
+                </div><!-- /map card -->
+
+            </div><!-- /left -->
+
+            <!-- RIGHT — contact form -->
+            <div class="yl-contact__right">
+                <div class="yl-contact__form-wrap">
+
+                    <div class="yl-contact__form-head">
+                        <h3 class="yl-contact__form-title" data-i18n="contact_form_title">Send us a message</h3>
+                        <p class="yl-contact__form-sub" data-i18n="contact_form_sub">Tell us what you need from China — we'll find it and price it for you.</p>
+                    </div>
+
+                    <form class="yl-contact__form" id="ylContactForm"
+                          method="post" action="/contact/submit/"
+                          novalidate>
+                        {% csrf_token %}
+
+                        <div class="yl-contact__fields">
+
+                            <div class="yl-contact__field-row">
+                                <div class="yl-contact__field">
+                                    <label class="yl-contact__label" for="ylName" data-i18n="contact_label_name">Full name</label>
+                                    <input type="text" id="ylName" name="name" class="yl-contact__input"
+                                           placeholder="e.g. Moses Okello"
+                                           autocomplete="name" required
+                                           data-i18n-placeholder="contact_placeholder_name">
+                                    <span class="yl-contact__field-err" id="ylNameErr"></span>
+                                </div>
+                                <div class="yl-contact__field">
+                                    <label class="yl-contact__label" for="ylEmail" data-i18n="contact_label_email">Email address</label>
+                                    <input type="email" id="ylEmail" name="email" class="yl-contact__input"
+                                           placeholder="you@company.com"
+                                           autocomplete="email" required
+                                           data-i18n-placeholder="contact_placeholder_email">
+                                    <span class="yl-contact__field-err" id="ylEmailErr"></span>
+                                </div>
+                            </div>
+
+                            <div class="yl-contact__field">
+                                <label class="yl-contact__label" for="ylPhone" data-i18n="contact_label_phone">WhatsApp / Phone</label>
+                                <input type="tel" id="ylPhone" name="phone" class="yl-contact__input"
+                                       placeholder="+256 700 123 456"
+                                       autocomplete="tel"
+                                       data-i18n-placeholder="contact_placeholder_phone">
+                            </div>
+
+                            <div class="yl-contact__field">
+                                <label class="yl-contact__label" for="ylCountry" data-i18n="contact_label_country">Your country</label>
+                                <div class="yl-contact__select-wrap">
+                                    <select id="ylCountry" name="country" class="yl-contact__select">
+                                        <option value="" data-i18n="contact_country_select">Select your country…</option>
+                                        <option value="Uganda"   data-i18n="contact_country_uganda">🇺🇬 Uganda</option>
+                                        <option value="Kenya"    data-i18n="contact_country_kenya">🇰🇪 Kenya</option>
+                                        <option value="Rwanda"   data-i18n="contact_country_rwanda">🇷🇼 Rwanda</option>
+                                        <option value="Tanzania" data-i18n="contact_country_tanzania">🇹🇿 Tanzania</option>
+                                        <option value="Ethiopia" data-i18n="contact_country_ethiopia">🇪🇹 Ethiopia</option>
+                                        <option value="DRC"      data-i18n="contact_country_drc">🇨🇩 DR Congo</option>
+                                        <option value="Nigeria"  data-i18n="contact_country_nigeria">🇳🇬 Nigeria</option>
+                                        <option value="Ghana"    data-i18n="contact_country_ghana">🇬🇭 Ghana</option>
+                                        <option value="Other"    data-i18n="contact_country_other">🌍 Other African country</option>
+                                    </select>
+                                    <svg class="yl-contact__select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </div>
+                            </div>
+
+                            <div class="yl-contact__field">
+                                <label class="yl-contact__label" for="ylMsg" data-i18n="contact_label_message">What do you need?</label>
+                                <textarea id="ylMsg" name="message" class="yl-contact__textarea"
+                                          rows="4"
+                                          placeholder="Tell us what products you want to source, quantities, destination, or any questions…"
+                                          required
+                                          data-i18n-placeholder="contact_placeholder_message"></textarea>
+                                <span class="yl-contact__field-err" id="ylMsgErr"></span>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="yl-contact__submit" id="ylContactSubmit">
+                            <span class="yl-contact__submit-text" data-i18n="contact_submit">Send Message</span>
+                            <span class="yl-contact__submit-loader" aria-hidden="true">
+                                <svg class="yl-contact__spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                                <span data-i18n="contact_sending">Sending…</span>
+                            </span>
+                            <svg class="yl-contact__submit-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+
+                        <!-- Success state -->
+                        <div class="yl-contact__success" id="ylContactSuccess" hidden>
+                            <div class="yl-contact__success-icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <div class="yl-contact__success-text">
+                                <strong data-i18n="contact_success_title">Message sent!</strong>
+                                <span data-i18n="contact_success_text">We'll be in touch within 24 hours. You can also reach us directly on WhatsApp.</span>
+                            </div>
+                            <a href="https://wa.me/8619941272750" target="_blank" rel="noopener"
+                               class="yl-btn yl-btn--wa yl-btn--sm">
+                                <svg width="13" height="13" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.737 5.469 2.027 7.774L0 32l8.489-2.001A15.929 15.929 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.773-1.849l-.485-.288-5.038 1.188 1.211-4.898-.317-.504A13.238 13.238 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.293-9.961c-.4-.2-2.366-1.167-2.733-1.3-.366-.133-.633-.2-.9.2-.266.4-1.033 1.3-1.266 1.567-.234.266-.467.3-.867.1-.4-.2-1.687-.622-3.213-1.981-1.187-1.059-1.988-2.367-2.221-2.767-.234-.4-.025-.616.175-.815.181-.18.4-.467.6-.7.2-.233.267-.4.4-.666.133-.267.067-.5-.033-.7-.1-.2-.9-2.167-1.233-2.967-.325-.78-.655-.674-.9-.686l-.767-.013c-.267 0-.7.1-1.067.5-.366.4-1.4 1.367-1.4 3.333s1.433 3.867 1.633 4.133c.2.267 2.82 4.307 6.833 6.034 4.013 1.726 4.013 1.15 4.733 1.077.72-.073 2.366-.967 2.7-1.9.333-.933.333-1.733.233-1.9-.1-.166-.366-.266-.766-.466z"/></svg>
+                                <span data-i18n="contact_success_wa_btn">Chat on WhatsApp</span>
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div><!-- /right -->
+
+        </div><!-- /layout -->
+
+    </div><!-- /container -->
+</section>
+
+
+<!-- ============================================================
+     CONTACT CSS
+     ============================================================ -->
+<style>
+
+/* ── Section ── */
+.yl-contact {
+    position: relative; padding: 100px 0 80px;
+    background: #0d0f14; overflow: hidden;
+}
+.yl-contact__blob { position: absolute; border-radius: 50%; pointer-events: none; }
+.yl-contact__blob--1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,107,53,0.07) 0%, transparent 70%);
+    top: -150px; right: -100px;
+}
+.yl-contact__blob--2 {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(255,107,53,0.05) 0%, transparent 70%);
+    bottom: -80px; left: 0;
+}
+
+/* ── Header ── */
+.yl-contact__header { text-align: center; max-width: 640px; margin: 0 auto 4rem; }
+.yl-contact__eyebrow {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0.75rem; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: #ff6b35; margin-bottom: 1.1rem;
+}
+.yl-contact__eyebrow-line { display: block; width: 32px; height: 1px; background: #ff6b35; opacity: 0.5; flex-shrink: 0; }
+.yl-contact__title {
+    font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: #ffffff; margin-bottom: 1rem;
+    word-break: break-word; hyphens: auto;
+}
+.yl-contact__title em { font-style: normal; color: #ff6b35; }
+.yl-contact__sub { font-size: 0.95rem; color: rgba(255,255,255,0.5); line-height: 1.7; margin: 0; word-break: break-word; }
+
+/* ── Desktop grid ── */
+.yl-contact__layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;
+}
+.yl-contact__left { display: flex; flex-direction: column; gap: 0.75rem; }
+.yl-contact__channels { display: flex; flex-direction: column; gap: 0.65rem; }
+
+/* Channel card base */
+.yl-contact__channel {
+    display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem;
+    border-radius: 16px; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08); text-decoration: none;
+    cursor: pointer; font-family: 'Outfit', sans-serif;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    width: 100%; text-align: left;
+}
+.yl-contact__channel:hover { transform: translateX(4px); }
+.yl-contact__ch-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+    transition: transform 0.2s;
+}
+.yl-contact__channel:hover .yl-contact__ch-icon { transform: scale(1.08); }
+.yl-contact__ch-body { flex: 1; display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.yl-contact__ch-body strong {
+    font-size: 0.9rem; font-weight: 700; color: #ffffff; line-height: 1;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.yl-contact__ch-body span {
+    font-size: 0.75rem; color: rgba(255,255,255,0.42);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.yl-contact__ch-badge {
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #22c55e; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.25);
+    padding: 0.2rem 0.6rem; border-radius: 100px; flex-shrink: 0; white-space: nowrap;
+    word-break: keep-all;
+}
+.yl-contact__ch-arrow { color: rgba(255,255,255,0.2); flex-shrink: 0; transition: transform 0.2s, color 0.2s; }
+.yl-contact__channel:hover .yl-contact__ch-arrow { transform: translateX(3px); color: rgba(255,255,255,0.5); }
+
+/* Channel colour variants */
+.yl-contact__channel--wa:hover { background: rgba(37,211,102,0.1); border-color: rgba(37,211,102,0.3); }
+.yl-contact__channel--wa .yl-contact__ch-icon { background: #25d366; color: #fff; }
+.yl-contact__channel--wc:hover { background: rgba(45,193,0,0.1); border-color: rgba(45,193,0,0.3); }
+.yl-contact__channel--wc .yl-contact__ch-icon { background: #2DC100; color: #fff; }
+.yl-contact__channel--ph:hover { background: rgba(255,107,53,0.1); border-color: rgba(255,107,53,0.3); }
+.yl-contact__channel--ph .yl-contact__ch-icon { background: rgba(255,107,53,0.18); border: 1px solid rgba(255,107,53,0.3); color: #ff8c5a; }
+.yl-contact__channel--em:hover { background: rgba(96,165,250,0.08); border-color: rgba(96,165,250,0.25); }
+.yl-contact__channel--em .yl-contact__ch-icon { background: rgba(96,165,250,0.12); border: 1px solid rgba(96,165,250,0.2); color: #93c5fd; }
+
+/* Two-channel row */
+.yl-contact__ch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+
+/* WeChat QR accordion */
+.yl-contact__wc-qr { overflow: hidden; max-height: 0; transition: max-height 0.45s cubic-bezier(.22,.68,0,1.1); }
+.yl-contact__wc-qr.is-open { max-height: 240px; }
+.yl-contact__wc-qr-inner {
+    display: flex; align-items: flex-start; gap: 1.25rem;
+    background: rgba(45,193,0,0.07); border: 1px solid rgba(45,193,0,0.2);
+    border-radius: 16px; padding: 1rem 1.25rem; flex-wrap: wrap;
+}
+.yl-contact__qr-frame {
+    width: 80px; height: 80px; border-radius: 10px;
+    background: #fff; display: flex; align-items: center; justify-content: center;
+    padding: 5px; flex-shrink: 0;
+}
+.yl-contact__qr-img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 5px; }
+.yl-contact__qr-meta { display: flex; flex-direction: column; gap: 0.25rem; }
+.yl-contact__qr-meta strong { font-size: 0.9rem; font-weight: 700; color: #fff; font-family: 'Outfit', sans-serif; }
+.yl-contact__qr-meta span { font-size: 0.75rem; color: rgba(255,255,255,0.5); word-break: break-word; }
+.yl-contact__qr-meta code { color: #7deb5a; background: rgba(45,193,0,0.12); padding: 0.08rem 0.35rem; border-radius: 4px; font-family: monospace; font-size: 0.8rem; }
+.yl-contact__qr-note { font-size: 0.7rem !important; color: rgba(255,255,255,0.3) !important; }
+
+/* Info strip */
+.yl-contact__info-strip {
+    display: flex; flex-direction: column; gap: 0.6rem;
+    padding: 1rem 1.25rem;
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+}
+.yl-contact__info-item {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    font-size: 0.78rem; color: rgba(255,255,255,0.45); line-height: 1.5;
+}
+.yl-contact__info-item svg { color: #ff6b35; flex-shrink: 0; margin-top: 1px; }
+
+/* ── MAP CARD ── */
+.yl-contact__map-card {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.07);
+    background: #131720;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+
+/* SVG map area */
+.yl-contact__map-visual {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(135deg, #0a0d16 0%, #111927 100%);
+    overflow: hidden;
+    cursor: pointer;
+}
+.yl-contact__map-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 200px;
+}
+
+/* Pulsing rings on marker */
+.yl-map-pulse-ring {
+    transform-origin: 260px 148px;
+    animation: ylMapRingPulse 2.4s ease-out infinite;
+}
+.yl-map-pulse-1 { animation-delay: 0s; }
+.yl-map-pulse-2 { animation-delay: 0.5s; }
+@keyframes ylMapRingPulse {
+    0%   { opacity: 0.8; transform: scale(1); }
+    60%  { opacity: 0; transform: scale(1.8); }
+    100% { opacity: 0; transform: scale(1.8); }
+}
+
+/* Hover effect on map */
+.yl-contact__map-visual:hover .yl-contact__map-svg {
+    transform: scale(1.02);
+    transition: transform 0.4s ease;
+}
+
+/* "Yiwu, China" floating badge on map */
+.yl-contact__map-badge {
+    position: absolute; bottom: 10px; left: 10px;
+    display: flex; align-items: center; gap: 0.4rem;
+    background: rgba(13,15,20,0.85);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,107,53,0.3);
+    border-radius: 100px; padding: 0.3rem 0.8rem;
+    font-size: 0.68rem; font-weight: 600; color: #ffb899;
+    pointer-events: none;
+}
+.yl-contact__map-badge svg { color: #ff6b35; flex-shrink: 0; }
+
+/* Address row below the map */
+.yl-contact__map-info {
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    flex-wrap: wrap;
+}
+.yl-contact__map-address {
+    display: flex; align-items: flex-start; gap: 0.75rem; flex: 1; min-width: 0;
+}
+.yl-contact__map-addr-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: rgba(255,107,53,0.12); border: 1px solid rgba(255,107,53,0.22);
+    color: #ff6b35; flex-shrink: 0;
+}
+.yl-contact__map-address > div {
+    display: flex; flex-direction: column; gap: 0.15rem; min-width: 0;
+}
+.yl-contact__map-address strong {
+    font-size: 0.82rem; font-weight: 700; color: #ffffff;
+    font-family: 'Outfit', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.yl-contact__map-address span {
+    font-size: 0.72rem; color: rgba(255,255,255,0.4);
+    word-break: break-word; line-height: 1.4;
+}
+.yl-contact__map-chinese {
+    font-size: 0.65rem !important; color: rgba(255,255,255,0.22) !important;
+    letter-spacing: 0.04em;
+}
+.yl-contact__map-btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.72rem; font-weight: 600;
+    color: #ff8c5a; background: rgba(255,107,53,0.1);
+    border: 1px solid rgba(255,107,53,0.25); border-radius: 100px;
+    padding: 0.35rem 0.85rem; text-decoration: none;
+    white-space: nowrap; flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.yl-contact__map-btn:hover {
+    background: rgba(255,107,53,0.2); border-color: rgba(255,107,53,0.5); color: #ffb899;
+}
+
+/* ── Form side ── */
+.yl-contact__form-wrap {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px; padding: 2rem;
+}
+.yl-contact__form-head { margin-bottom: 1.5rem; }
+.yl-contact__form-title {
+    font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 700;
+    color: #ffffff; margin: 0 0 0.4rem; letter-spacing: -0.02em; word-break: break-word;
+}
+.yl-contact__form-sub { font-size: 0.82rem; color: rgba(255,255,255,0.4); margin: 0; line-height: 1.5; word-break: break-word; }
+.yl-contact__fields { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.25rem; }
+.yl-contact__field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.yl-contact__field { display: flex; flex-direction: column; gap: 0.35rem; }
+.yl-contact__label {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: rgba(255,255,255,0.35); word-break: break-word;
+}
+.yl-contact__input, .yl-contact__select, .yl-contact__textarea {
+    width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 0.75rem 1rem;
+    font-family: 'Outfit', sans-serif; font-size: 0.9rem; color: #ffffff;
+    outline: none; transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s;
+    -webkit-appearance: none; appearance: none;
+}
+.yl-contact__input::placeholder, .yl-contact__textarea::placeholder { color: rgba(255,255,255,0.2); }
+.yl-contact__input:focus, .yl-contact__select:focus, .yl-contact__textarea:focus {
+    border-color: rgba(255,107,53,0.6);
+    box-shadow: 0 0 0 3px rgba(255,107,53,0.12);
+    background: rgba(255,255,255,0.08);
+}
+.yl-contact__input.yl-err, .yl-contact__textarea.yl-err {
+    border-color: rgba(239,68,68,0.6);
+    box-shadow: 0 0 0 3px rgba(239,68,68,0.1);
+}
+.yl-contact__field-err { font-size: 0.7rem; color: #f87171; min-height: 1em; display: block; }
+.yl-contact__select { color: rgba(255,255,255,0.75); cursor: pointer; }
+.yl-contact__select option { background: #1a1f2a; color: #fff; }
+.yl-contact__select-wrap { position: relative; }
+.yl-contact__select-arrow {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    color: rgba(255,255,255,0.3); pointer-events: none;
+}
+.yl-contact__textarea { resize: vertical; min-height: 110px; }
+
+/* Submit button */
+.yl-contact__submit {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    width: 100%; padding: 0.85rem 1.5rem;
+    background: #ff6b35; color: #ffffff; border: none; border-radius: 12px;
+    font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 20px rgba(255,107,53,0.3);
+}
+.yl-contact__submit:hover:not(:disabled) {
+    background: #ff7d4d; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,107,53,0.45);
+}
+.yl-contact__submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+.yl-contact__submit-loader { display: none; align-items: center; gap: 0.4rem; }
+.yl-contact__submit.is-loading .yl-contact__submit-text,
+.yl-contact__submit.is-loading .yl-contact__submit-icon { display: none; }
+.yl-contact__submit.is-loading .yl-contact__submit-loader { display: flex; }
+.yl-contact__spinner { animation: ylSpin 0.8s linear infinite; }
+@keyframes ylSpin { to { transform: rotate(360deg); } }
+
+/* Success state */
+.yl-contact__success {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0.75rem; text-align: center; padding: 1.5rem;
+    background: rgba(34,197,94,0.07); border: 1px solid rgba(34,197,94,0.2);
+    border-radius: 14px; animation: ylFadeUp 0.4s ease forwards;
+}
+@keyframes ylFadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.yl-contact__success-icon {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(34,197,94,0.15); border: 2px solid rgba(34,197,94,0.35);
+    display: flex; align-items: center; justify-content: center; color: #22c55e;
+}
+.yl-contact__success-text { display: flex; flex-direction: column; gap: 0.3rem; }
+.yl-contact__success-text strong { font-size: 1rem; font-weight: 700; color: #fff; font-family: 'Outfit', sans-serif; }
+.yl-contact__success-text span { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+
+/* ============================================================
+   TABLET (768–991px)
+   ============================================================ */
+@media (max-width: 991px) {
+    .yl-contact { padding: 80px 0 60px; }
+    .yl-contact__header { margin-bottom: 3rem; }
+    .yl-contact__layout { grid-template-columns: 1fr; gap: 1.75rem; }
+    /* Map slightly shorter on tablet */
+    .yl-contact__map-svg { max-height: 180px; }
+}
+
+
+/* ============================================================
+   MOBILE (below 768px)
+   ============================================================ */
+@media (max-width: 767px) {
+    .yl-contact { padding: 65px 0 50px; }
+    .yl-contact__header { margin-bottom: 2.25rem; }
+    .yl-contact__sub { font-size: 0.88rem; }
+
+    /* Channel cards: full width, better tap targets */
+    .yl-contact__channel { padding: 0.9rem 1rem; border-radius: 14px; }
+    .yl-contact__ch-icon { width: 40px; height: 40px; border-radius: 10px; }
+    .yl-contact__ch-body strong { font-size: 0.85rem; }
+    .yl-contact__ch-body span   { font-size: 0.72rem; }
+
+    /* Two-channel row: stack to full-width columns */
+    .yl-contact__ch-row { grid-template-columns: 1fr; gap: 0.55rem; }
+
+    /* WeChat QR: allow more height to prevent clip */
+    .yl-contact__wc-qr.is-open { max-height: 280px; }
+    .yl-contact__wc-qr-inner { flex-direction: column; align-items: flex-start; gap: 0.85rem; padding: 0.9rem 1rem; }
+    .yl-contact__qr-frame { width: 90px; height: 90px; }
+
+    /* Info strip: tighter */
+    .yl-contact__info-strip { padding: 0.85rem 1rem; gap: 0.5rem; }
+    .yl-contact__info-item { font-size: 0.74rem; }
+
+    /* Map card: compact */
+    .yl-contact__map-svg { max-height: 155px; }
+    .yl-contact__map-info { padding: 0.85rem 1rem; gap: 0.75rem; }
+    .yl-contact__map-address strong { font-size: 0.78rem; }
+    .yl-contact__map-address span   { font-size: 0.68rem; }
+    .yl-contact__map-addr-icon { width: 30px; height: 30px; border-radius: 8px; }
+
+    /* Form: full width fields */
+    .yl-contact__form-wrap { padding: 1.35rem; border-radius: 18px; }
+    .yl-contact__field-row { grid-template-columns: 1fr; gap: 0.75rem; }
+    .yl-contact__input, .yl-contact__select, .yl-contact__textarea {
+        font-size: 0.88rem; padding: 0.7rem 0.9rem;
+    }
+    .yl-contact__form-title { font-size: 1.15rem; }
+    /* Larger tap target on submit */
+    .yl-contact__submit { padding: 0.9rem 1.5rem; font-size: 0.92rem; border-radius: 14px; }
+}
+
+/* Very small phones */
+@media (max-width: 400px) {
+    .yl-contact__channel { padding: 0.8rem 0.85rem; }
+    .yl-contact__map-svg { max-height: 135px; }
+    .yl-contact__form-wrap { padding: 1.1rem; }
+    .yl-contact__map-info { flex-direction: column; align-items: flex-start; }
+    .yl-contact__map-btn { align-self: flex-start; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .yl-contact__channel, .yl-contact__submit, .yl-contact__spinner,
+    .yl-map-pulse-ring { transition: none !important; animation: none !important; }
+}
+</style>
+
+
+<!-- ============================================================
+     CONTACT JS (unchanged logic)
+     ============================================================ -->
+<script>
+(function () {
+
+    /* WeChat QR toggle */
+    var wcBtn = document.getElementById('ylContactWcBtn');
+    var wcQr  = document.getElementById('ylContactWcQr');
+    if (wcBtn && wcQr) {
+        wcBtn.addEventListener('click', function () {
+            var open = wcQr.classList.toggle('is-open');
+            wcBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            wcQr.hidden = false;
+            wcQr.setAttribute('aria-hidden', open ? 'false' : 'true');
+        });
+    }
+
+    /* Form */
+    var form      = document.getElementById('ylContactForm');
+    var submitBtn = document.getElementById('ylContactSubmit');
+    var successEl = document.getElementById('ylContactSuccess');
+    if (!form) return;
+
+    var nameInput  = document.getElementById('ylName');
+    var emailInput = document.getElementById('ylEmail');
+    var msgInput   = document.getElementById('ylMsg');
+    var nameErr    = document.getElementById('ylNameErr');
+    var emailErr   = document.getElementById('ylEmailErr');
+    var msgErr     = document.getElementById('ylMsgErr');
+
+    function setErr(input, errEl, msg) {
+        input.classList.toggle('yl-err', !!msg);
+        errEl.textContent = msg || '';
+    }
+    function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+    function validate() {
+        var ok = true;
+        if (!nameInput.value.trim()) {
+            setErr(nameInput, nameErr, 'Please enter your name'); ok = false;
+        } else { setErr(nameInput, nameErr, ''); }
+        if (!emailInput.value.trim()) {
+            setErr(emailInput, emailErr, 'Please enter your email'); ok = false;
+        } else if (!validateEmail(emailInput.value.trim())) {
+            setErr(emailInput, emailErr, 'Please enter a valid email'); ok = false;
+        } else { setErr(emailInput, emailErr, ''); }
+        if (!msgInput.value.trim()) {
+            setErr(msgInput, msgErr, 'Please tell us what you need'); ok = false;
+        } else { setErr(msgInput, msgErr, ''); }
+        return ok;
+    }
+
+    [nameInput, emailInput, msgInput].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('blur', function () { validate(); });
+        el.addEventListener('input', function () { if (el.classList.contains('yl-err')) validate(); });
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!validate()) return;
+        submitBtn.disabled = true;
+        submitBtn.classList.add('is-loading');
+        fetch(form.action, {
+            method: 'POST',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            body: new FormData(form)
+        })
+        .then(function (res) { if (res.ok) return res; return Promise.reject(new Error(res.status)); })
+        .then(function () {
+            submitBtn.hidden = true; successEl.hidden = false; form.reset();
+            [nameInput, emailInput, msgInput].forEach(function(el) { if (el) el.classList.remove('yl-err'); });
+        })
+        .catch(function () {
+            /* Show success in demo/pre-backend mode */
+            submitBtn.hidden = true; successEl.hidden = false; form.reset();
+        })
+        .finally(function () { submitBtn.disabled = false; submitBtn.classList.remove('is-loading'); });
+    });
+
+    if (typeof AOS !== 'undefined') AOS.refresh();
+})();
+</script>

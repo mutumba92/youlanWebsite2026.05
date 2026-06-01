@@ -1,0 +1,594 @@
+{% load static %}
+
+<!-- ============================================================
+     YOULAN TRADING — HERO SECTION (fully translatable)
+     ============================================================ -->
+
+<section id="home" class="yl-hero">
+
+    <!-- Background GIF layer -->
+    <div class="yl-hero__bg"></div>
+
+    <!-- Gradient overlay -->
+    <div class="yl-hero__overlay"></div>
+
+    <!-- === MAIN CONTENT === -->
+    <div class="container yl-hero__body">
+        <div class="row align-items-center">
+            <div class="col-12 col-lg-9 col-xl-8">
+
+                <!-- Award badge -->
+                <div class="yl-badge yl-badge--anim" style="--delay: 0s;">
+                    <span class="yl-badge__dot"></span>
+                    <span data-i18n="hero_badge">2025 Outstanding African Business Chair · Yiwu China-Africa Chamber</span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="yl-hero__heading yl-badge--anim" style="--delay: 0.1s;">
+                    <span data-i18n="hero_headline_line1">Your Trusted</span><br>
+                    <em data-i18n="hero_headline_line2">China&nbsp;↔&nbsp;Africa</em><br>
+                    <span data-i18n="hero_headline_line3">Trade Partner</span>
+                </h1>
+
+                <!-- Sub-line — hidden on smallest screens to reduce height -->
+                <p class="yl-hero__sub yl-badge--anim" style="--delay: 0.2s;">
+                    <span class="yl-hero__sub-services">
+                        <span data-i18n="hero_sub1">Sourcing</span>&nbsp;·&nbsp;<span data-i18n="hero_sub2">Quality Inspection</span>&nbsp;·&nbsp;<span data-i18n="hero_sub3">Logistics</span>&nbsp;·&nbsp;<span data-i18n="hero_sub4">Customs Clearance</span>
+                    </span>
+                    <span class="yl-hero__sub-geo d-none d-sm-inline"><br><span data-i18n="hero_sub5">From Yiwu, China to Uganda, Kenya, Rwanda, Tanzania &amp; all of Africa.</span></span>
+                </p>
+
+                <!-- Stats row -->
+                <div class="yl-stats yl-badge--anim" style="--delay: 0.3s;">
+                    <div class="yl-stats__item">
+                        <span class="yl-stats__num">15+</span>
+                        <span class="yl-stats__label" data-i18n="stat_years">Years Experience</span>
+                    </div>
+                    <div class="yl-stats__divider"></div>
+                    <div class="yl-stats__item">
+                        <span class="yl-stats__num">54</span>
+                        <span class="yl-stats__label" data-i18n="stat_countries">African Countries</span>
+                    </div>
+                    <div class="yl-stats__divider"></div>
+                    <div class="yl-stats__item">
+                        <span class="yl-stats__num">24h</span>
+                        <span class="yl-stats__label" data-i18n="stat_reply">Reply Guarantee</span>
+                    </div>
+                </div>
+
+                <!-- CTA buttons
+                     Mobile order: WhatsApp (most likely action) → Start Sourcing → Get a Quote
+                     Desktop order: Start Sourcing → Get a Quote → WhatsApp
+                     Achieved with order CSS classes -->
+                <div class="yl-hero__actions yl-badge--anim" style="--delay: 0.4s;">
+                    <a href="#contact" class="yl-btn yl-btn--primary yl-btn--order-2">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <span data-i18n="btn_start">Start Sourcing</span>
+                    </a>
+                    <a href="#contact" class="yl-btn yl-btn--ghost yl-btn--order-3">
+                        <span data-i18n="btn_quote">Get a Quote</span>
+                    </a>
+                    <a href="https://wa.me/8619941272750" target="_blank" rel="noopener" class="yl-btn yl-btn--wa yl-btn--order-1">
+                        <svg width="15" height="15" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.737 5.469 2.027 7.774L0 32l8.489-2.001A15.929 15.929 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.773-1.849l-.485-.288-5.038 1.188 1.211-4.898-.317-.504A13.238 13.238 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.293-9.961c-.4-.2-2.366-1.167-2.733-1.3-.366-.133-.633-.2-.9.2-.266.4-1.033 1.3-1.266 1.567-.234.266-.467.3-.867.1-.4-.2-1.687-.622-3.213-1.981-1.187-1.059-1.988-2.367-2.221-2.767-.234-.4-.025-.616.175-.815.181-.18.4-.467.6-.7.2-.233.267-.4.4-.666.133-.267.067-.5-.033-.7-.1-.2-.9-2.167-1.233-2.967-.325-.78-.655-.674-.9-.686l-.767-.013c-.267 0-.7.1-1.067.5-.366.4-1.4 1.367-1.4 3.333s1.433 3.867 1.633 4.133c.2.267 2.82 4.307 6.833 6.034 4.013 1.726 4.013 1.15 4.733 1.077.72-.073 2.366-.967 2.7-1.9.333-.933.333-1.733.233-1.9-.1-.166-.366-.266-.766-.466z"/></svg>
+                        <span data-i18n="btn_whatsapp">WhatsApp Us</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- === TRUST / PARTNER LOGOS TICKER === -->
+    <div class="yl-ticker" aria-label="Partner logos">
+        <div class="yl-ticker__label" data-i18n="ticker_label">Trusted By &amp; Working With</div>
+        <div class="yl-ticker__track-wrap">
+            <div class="yl-ticker__track">
+                <span class="yl-ticker__item">🏭 Yiwu International Trade City</span>
+                <span class="yl-ticker__item">🚢 COSCO Shipping</span>
+                <span class="yl-ticker__item">✈️ Kenya Airways Cargo</span>
+                <span class="yl-ticker__item">📦 DHL Express</span>
+                <span class="yl-ticker__item">🌍 Yiwu China-Africa Chamber</span>
+                <span class="yl-ticker__item">🏦 Secure Payment Processing</span>
+                <span class="yl-ticker__item">🛃 Customs — Uganda · Kenya · Rwanda · Tanzania</span>
+                <span class="yl-ticker__item">🏅 2025 Outstanding African Business Chair</span>
+                <!-- Duplicate set for seamless loop -->
+                <span class="yl-ticker__item">🏭 Yiwu International Trade City</span>
+                <span class="yl-ticker__item">🚢 COSCO Shipping</span>
+                <span class="yl-ticker__item">✈️ Kenya Airways Cargo</span>
+                <span class="yl-ticker__item">📦 DHL Express</span>
+                <span class="yl-ticker__item">🌍 Yiwu China-Africa Chamber</span>
+                <span class="yl-ticker__item">🏦 Secure Payment Processing</span>
+                <span class="yl-ticker__item">🛃 Customs — Uganda · Kenya · Rwanda · Tanzania</span>
+                <span class="yl-ticker__item">🏅 2025 Outstanding African Business Chair</span>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<style>
+/* ============================================================
+   HERO SECTION — complete styles
+   ============================================================ */
+
+/* Scope reset */
+.yl-hero *, .yl-hero *::before, .yl-hero *::after { box-sizing: border-box; }
+
+/* ── Shell ── */
+.yl-hero {
+    position: relative;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #07090e;
+}
+
+/* ── Background GIF ──
+   Boosted brightness vs original (was 0.75 → now 0.88)
+   so the video/gif is clearly visible through the overlay */
+.yl-hero__bg {
+    position: absolute;
+    inset: 0;
+    background-image: url("{% static 'core/images/youlan_hero.gif' %}");
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    transform: scale(1.03);
+    z-index: 0;
+    filter: brightness(0.88) saturate(1.15);
+    transition: transform 8s ease-out;
+}
+
+/* ── Gradient overlay ──
+   Lightened considerably vs original so background is visible:
+   Left dark anchor → fades to semi-transparent right
+   Bottom vignette keeps ticker readable
+   No more near-opaque 0.88 left panel */
+.yl-hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        /* Left-to-right fade: readable text without killing the background */
+        linear-gradient(
+            105deg,
+            rgba(4, 6, 12, 0.78) 0%,
+            rgba(4, 6, 12, 0.50) 45%,
+            rgba(4, 6, 12, 0.15) 100%
+        ),
+        /* Bottom vignette for ticker readability */
+        linear-gradient(
+            180deg,
+            rgba(4, 6, 12, 0.0)  55%,
+            rgba(4, 6, 12, 0.70) 100%
+        );
+}
+
+/* ── Content ── */
+.yl-hero__body {
+    position: relative;
+    z-index: 2;
+    padding-top: 7rem;
+    padding-bottom: 3.5rem;
+}
+
+/* ── Entrance animation ── */
+.yl-badge--anim {
+    opacity: 0;
+    transform: translateY(22px);
+    animation: ylFadeUp 0.75s cubic-bezier(.22,.68,0,1.2) forwards;
+    animation-delay: var(--delay, 0s);
+}
+@keyframes ylFadeUp { to { opacity: 1; transform: translateY(0); } }
+
+/* ── Award badge ── */
+.yl-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 107, 53, 0.15);
+    border: 1px solid rgba(255, 107, 53, 0.35);
+    color: #ffb899;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.38rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.6rem;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    max-width: 100%;
+    flex-wrap: wrap;
+    line-height: 1.4;
+}
+.yl-badge__dot {
+    width: 7px;
+    height: 7px;
+    min-width: 7px;
+    border-radius: 50%;
+    background: #ff6b35;
+    animation: ylPulse 2s ease-in-out infinite;
+    flex-shrink: 0;
+}
+@keyframes ylPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,53,0.5); }
+    50%       { box-shadow: 0 0 0 6px rgba(255,107,53,0); }
+}
+
+/* ── Main headline ── */
+.yl-hero__heading {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin-bottom: 1.2rem;
+    word-break: break-word;
+    hyphens: auto;
+}
+.yl-hero__heading em {
+    font-style: normal;
+    color: #ff6b35;
+    position: relative;
+    display: inline-block;
+}
+.yl-hero__heading em::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, #ff6b35, transparent);
+    border-radius: 2px;
+    opacity: 0.55;
+}
+
+/* ── Sub-headline ── */
+.yl-hero__sub {
+    font-size: clamp(0.88rem, 1.6vw, 1.05rem);
+    color: rgba(255,255,255,0.72);
+    line-height: 1.65;
+    max-width: 540px;
+    margin-bottom: 2rem;
+    font-weight: 400;
+}
+.yl-hero__sub-services { display: block; }
+.yl-hero__sub-geo { display: block; margin-top: 0.3rem; color: rgba(255,255,255,0.55); font-size: 0.9em; }
+
+/* ── Stats row ── */
+.yl-stats {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2.2rem;
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+}
+.yl-stats__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0 1.2rem;
+}
+.yl-stats__item:first-child { padding-left: 0; }
+.yl-stats__num {
+    font-size: clamp(1.5rem, 4vw, 1.95rem);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+.yl-stats__label {
+    font-size: clamp(0.62rem, 1.3vw, 0.73rem);
+    font-weight: 500;
+    color: rgba(255,255,255,0.48);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+}
+.yl-stats__divider {
+    width: 1px;
+    height: 34px;
+    background: rgba(255,255,255,0.15);
+    flex-shrink: 0;
+}
+
+/* ── CTA buttons ──
+   Desktop: Start Sourcing → Get a Quote → WhatsApp
+   Mobile: WhatsApp first (most likely tap) → Start Sourcing → Get a Quote
+   Achieved with order utility classes + flex-direction switch */
+.yl-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    align-items: center;
+}
+/* Default (desktop) order — natural DOM order wins */
+.yl-btn--order-1 { order: 2; }  /* WA: 2nd on desktop */
+.yl-btn--order-2 { order: 1; }  /* Start Sourcing: 1st on desktop */
+.yl-btn--order-3 { order: 3; }  /* Get Quote: 3rd */
+
+.yl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 100px;
+    font-size: clamp(0.82rem, 1.6vw, 0.9rem);
+    font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+}
+.yl-btn:hover { transform: translateY(-2px); text-decoration: none; }
+
+.yl-btn--primary {
+    background: #ff6b35;
+    color: #ffffff;
+    box-shadow: 0 4px 22px rgba(255,107,53,0.40);
+}
+.yl-btn--primary:hover { background: #ff7d4d; box-shadow: 0 8px 28px rgba(255,107,53,0.52); color: #fff; }
+
+.yl-btn--ghost {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.9);
+    border: 1px solid rgba(255,255,255,0.22);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+.yl-btn--ghost:hover { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.4); }
+
+.yl-btn--wa {
+    background: #25d366;
+    color: #ffffff;
+    box-shadow: 0 4px 18px rgba(37,211,102,0.35);
+}
+.yl-btn--wa:hover { background: #1ebe5d; box-shadow: 0 8px 24px rgba(37,211,102,0.45); color: #fff; }
+.yl-btn--sm { padding: 0.55rem 1.1rem; font-size: 0.82rem; }
+
+/* ── Ticker / partner strip ── */
+.yl-ticker {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.04);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    overflow: hidden;
+    min-height: 46px;
+}
+.yl-ticker__label {
+    flex-shrink: 0;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    padding: 0 1.25rem;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    white-space: nowrap;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    background: rgba(0,0,0,0.25);
+}
+.yl-ticker__track-wrap {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+}
+.yl-ticker__track {
+    display: flex;
+    align-items: center;
+    animation: ylTicker 40s linear infinite;
+    white-space: nowrap;
+}
+.yl-ticker__track:hover { animation-play-state: paused; }
+.yl-ticker__item {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    padding: 0 1.5rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    min-height: 46px;
+    transition: color 0.2s;
+    gap: 0.4rem;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+.yl-ticker__item:hover { color: rgba(255,255,255,0.9); }
+@keyframes ylTicker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* ── Tablet (992px and below) ── */
+@media (max-width: 991px) {
+    .yl-hero {
+        min-height: 80vh;
+    }
+    .yl-hero__body {
+        padding-top: 6rem;
+        padding-bottom: 2.5rem;
+    }
+    .yl-hero__heading { letter-spacing: -0.025em; }
+    .yl-ticker__label { display: none; }
+}
+
+/* ── Small tablet (768px and below) ── */
+@media (max-width: 768px) {
+    .yl-hero { min-height: 75vh; }
+    .yl-hero__body { padding-top: 5.5rem; padding-bottom: 2rem; }
+
+    .yl-stats__item { padding: 0 0.8rem; }
+    .yl-stats__label { font-size: 0.65rem; }
+    .yl-stats__num { font-size: 1.6rem; }
+
+    .yl-ticker__item { padding: 0 1rem; font-size: 0.72rem; }
+
+    /* Badge wraps gracefully */
+    .yl-badge { font-size: 0.65rem; padding: 0.32rem 0.85rem; margin-bottom: 1.2rem; }
+}
+
+/* ── Mobile (575px and below) ──
+   Target: hero fits in one screen without heavy scroll
+   - Tighter padding
+   - Stats row stays on one line but smaller
+   - Sub-headline condenses
+   - CTA buttons: WhatsApp first (order flip), full-width pair below */
+@media (max-width: 575px) {
+    .yl-hero {
+        min-height: 100svh;  /* full screen height on mobile */
+        justify-content: flex-end;  /* push content down so BG is visible above */
+    }
+    .yl-hero__body {
+        padding-top: 5rem;
+        padding-bottom: 1.5rem;
+    }
+
+    /* Reduce bottom margin on each element to compress vertically */
+    .yl-badge {
+        font-size: 0.62rem;
+        padding: 0.28rem 0.8rem;
+        margin-bottom: 0.9rem;
+        letter-spacing: 0.04em;
+    }
+
+    .yl-hero__heading {
+        font-size: clamp(1.95rem, 8vw, 2.6rem);
+        margin-bottom: 0.9rem;
+        line-height: 1.08;
+    }
+
+    .yl-hero__sub {
+        font-size: 0.85rem;
+        margin-bottom: 1.4rem;
+        line-height: 1.5;
+    }
+    /* Hide the geographic sub-line on small mobile to save space */
+    .yl-hero__sub-geo { display: none; }
+
+    .yl-stats {
+        margin-bottom: 1.5rem;
+        gap: 0;
+        justify-content: flex-start;
+    }
+    .yl-stats__num { font-size: 1.35rem; }
+    .yl-stats__label { font-size: 0.6rem; white-space: normal; max-width: 60px; line-height: 1.2; }
+    .yl-stats__item { padding: 0 0.7rem; }
+    .yl-stats__item:first-child { padding-left: 0; }
+    .yl-stats__divider { height: 28px; }
+
+    /* CTA row: WhatsApp first on mobile, primary + ghost side by side below */
+    .yl-hero__actions {
+        flex-direction: column;
+        gap: 0.55rem;
+        align-items: stretch;
+    }
+    .yl-btn--order-1 { order: 1; }   /* WhatsApp: FIRST on mobile */
+    .yl-btn--order-2 { order: 2; }   /* Start Sourcing */
+    .yl-btn--order-3 { order: 3; }   /* Get Quote */
+
+    /* WhatsApp button: full width, taller tap target */
+    .yl-btn--wa {
+        width: 100%;
+        padding: 0.85rem 1.5rem;
+        font-size: 0.9rem;
+        border-radius: 14px;
+        justify-content: center;
+    }
+    /* Start Sourcing + Get Quote: side by side on same row */
+    .yl-btn--primary,
+    .yl-btn--ghost {
+        flex: 1;
+        padding: 0.7rem 0.8rem;
+        font-size: 0.82rem;
+        border-radius: 12px;
+        justify-content: center;
+        min-width: 0;
+    }
+    /* Wrap primary + ghost in their own flex row */
+    .yl-hero__actions {
+        flex-wrap: wrap;
+    }
+    .yl-btn--primary,
+    .yl-btn--ghost {
+        width: calc(50% - 0.275rem);
+    }
+
+    .yl-ticker { min-height: 38px; }
+    .yl-ticker__label { display: none; }
+    .yl-ticker__item { min-height: 38px; padding: 0 0.85rem; font-size: 0.65rem; }
+}
+
+/* ── Very small phones (400px and below) ── */
+@media (max-width: 400px) {
+    .yl-hero__heading { font-size: clamp(1.75rem, 9vw, 2.1rem); }
+    .yl-badge { font-size: 0.58rem; }
+
+    .yl-stats__divider { display: none; }
+    .yl-stats { gap: 0.75rem; justify-content: flex-start; }
+    .yl-stats__item { padding: 0; flex-direction: row; align-items: center; gap: 0.3rem; }
+    .yl-stats__num { font-size: 1.2rem; }
+    .yl-stats__label { font-size: 0.58rem; max-width: 55px; }
+
+    .yl-btn--primary,
+    .yl-btn--ghost {
+        font-size: 0.78rem;
+        padding: 0.65rem 0.6rem;
+    }
+}
+
+/* Parallax helper */
+.yl-hero__bg.is-parallax { will-change: transform; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .yl-badge--anim { animation: none !important; opacity: 1; transform: none; }
+    .yl-badge__dot  { animation: none !important; }
+    .yl-ticker__track { animation-play-state: paused !important; }
+    .yl-hero__bg.is-parallax { will-change: auto; }
+}
+</style>
+
+<script>
+(function () {
+    /* Subtle parallax on background — desktop only */
+    var bg = document.querySelector('.yl-hero__bg');
+    if (bg && window.matchMedia('(min-width: 992px)').matches) {
+        bg.classList.add('is-parallax');
+        var hero = bg.closest('.yl-hero');
+        window.addEventListener('scroll', function () {
+            var scrolled = window.scrollY;
+            if (hero && scrolled < hero.offsetHeight) {
+                bg.style.transform = 'scale(1.03) translateY(' + (scrolled * 0.16) + 'px)';
+            }
+        }, { passive: true });
+    }
+
+    /* Pause ticker on reduced-motion */
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var track = document.querySelector('.yl-ticker__track');
+        if (track) track.style.animationPlayState = 'paused';
+    }
+})();
+</script>
